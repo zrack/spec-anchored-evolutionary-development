@@ -1,0 +1,95 @@
+# SAED quickstart
+
+This quickstart installs the minimum standalone method in an existing project. It does not require a new toolchain.
+
+## 1. Pin the method
+
+Create or copy an adoption profile and record:
+
+```yaml
+method: saed
+method_version: "1.2"
+profile: saed-standalone
+adoption_context: independent
+status_owner: "path or system that owns packet state"
+```
+
+Choose `independent`, `team`, or `governed` for the adoption context. This does not choose the rigor of any change.
+
+## 2. Route one real change
+
+Ask:
+
+- Does it alter authority, canonical data, security, privacy, money, migration, infrastructure, recovery, or a consequential external contract? Use `L3`.
+- Does it add a meaningful capability, workflow, persistent state, bounded integration, or multiple delivery slices? Use `L2`.
+- Is it localized, reversible, and inside existing authority and architecture? Use `L1`.
+
+If new risk appears, escalate immediately.
+
+## 3. Open the packet
+
+Copy the matching template:
+
+- [`templates/level-1-change-note.md`](../templates/level-1-change-note.md)
+- [`templates/level-2-feature-brief.md`](../templates/level-2-feature-brief.md)
+- [`templates/level-3-structural-addendum.md`](../templates/level-3-structural-addendum.md), used with the L2 brief
+
+For a first `L2` pilot, answer at least:
+
+1. What outcome is authorized?
+2. What is in and out of scope?
+3. What must remain true?
+4. What changes in the architecture?
+5. Which observable checks define acceptance?
+6. Which slice can be built and reviewed first?
+7. How will it be reversed?
+8. What proof would support release and real-use validation?
+
+## 4. Baseline before meaningful implementation
+
+Record the reviewed starting revision, date, and decision authority. Baseline means “this is the shared starting contract,” not “learning is forbidden.”
+
+When implementation reveals a material mistake or better decision, add an [amendment](../templates/amendment.md). Do not silently rewrite the original decision path.
+
+## 5. Build one coherent slice
+
+Implement only the authorized slice. Gather the smallest evidence capable of falsifying its acceptance criteria and important risks.
+
+Keep these claims separate:
+
+- specification reviewed;
+- implementation verified locally;
+- exact release observed in its intended environment;
+- outcome validated in real use.
+
+## 6. Converge and close
+
+Compare packet, code, tests, current architecture, operating docs, and release record. Resolve contradictions at the canonical owner.
+
+Complete the [closeout record](../templates/closeout.md). If outcome evidence is still open, use `Shipped / Validate`, not `Accepted`.
+
+Record one continuation point: the next proof, review date, follow-on packet, or explicit stop condition.
+
+## A complete small example
+
+```text
+Packet: DEMO-FEAT-004
+Adoption context: independent
+Change rigor: L2
+Outcome: Operators can export a filtered result set without altering stored records.
+Non-goal: Scheduled exports.
+Invariant: Export never mutates canonical data.
+AC-01: A selected filter produces a valid file containing exactly the visible records.
+AC-02: An empty result produces an explained, non-destructive outcome.
+Slice 1: Domain export function and focused tests.
+Slice 2: User control and browser verification.
+Reversal: Remove the additive control and export module; no data migration required.
+Closeout: Locally verified; release and real-use validation not yet evidenced.
+Continuation: Observe the exact release with two consenting operators.
+```
+
+The example is `L2` because it adds a durable workflow across domain and interface surfaces. A single maintainer using the `independent` context does not reduce that rigor.
+
+## Do not adopt more than you need
+
+Do not rename sound existing issues, tests, architecture records, runbooks, or releases. Map them to SAED artifact roles first. Add a new artifact only when the current system lacks an authority or decision trail the risk requires.

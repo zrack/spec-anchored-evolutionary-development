@@ -1,0 +1,47 @@
+schema: saed.profile/1
+profile_id: saed-standalone
+profile_version: 1
+method:
+  name: Spec-Anchored Evolutionary Development
+  short_name: SAED
+  version: "1.2"
+  canonical_document: DEVELOPMENT_METHODOLOGY.md
+adoption_contexts:
+  - independent
+  - team
+  - governed
+change_rigor:
+  - L1
+  - L2
+  - L3
+defaults:
+  adoption_context: independent
+  status_owner_required: true
+  material_amendments_required: true
+  accepted_packets_historical: true
+  proof_ceiling_required: true
+  external_action_authority_separate: true
+  integrations_required: false
+required_artifact_roles:
+  - adoption-profile
+  - active-packet
+  - decision-record
+  - evidence-record
+  - current-architecture
+  - release-record
+  - closeout-or-continuation
+hard_routing_triggers:
+  L3:
+    - authority-or-security-boundary
+    - privacy-or-public-data-exposure
+    - financial-legal-compliance-or-audit-truth
+    - canonical-data-or-schema-migration
+    - consequential-external-contract
+    - infrastructure-storage-or-release-mechanism
+    - irreversible-or-high-blast-radius-operation
+extension_rules:
+  may_strengthen: true
+  may_hide_L3_trigger: false
+  may_weaken_proof_ceiling: false
+  may_merge_external_state_authorities: false
+  standalone_path_required: true
