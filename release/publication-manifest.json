@@ -8,10 +8,10 @@
   },
   "release": {
     "method_version": "1.2",
-    "source_version": "1.2.0",
-    "tag": "v1.2.0",
+    "source_version": "1.2.1",
+    "tag": "v1.2.1",
     "profile_id": "saed-standalone",
-    "status": "release-candidate"
+    "status": "released"
   },
   "boundary": {
     "standalone": true,

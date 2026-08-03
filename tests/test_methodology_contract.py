@@ -86,8 +86,21 @@ class MethodologyContractTests(unittest.TestCase):
             (ROOT / "release/publication-manifest.json").read_text(encoding="utf-8")
         )
         self.assertEqual("1.2", manifest["release"]["method_version"])
-        self.assertEqual("v1.2.0", manifest["release"]["tag"])
+        self.assertEqual("1.2.1", manifest["release"]["source_version"])
+        self.assertEqual("v1.2.1", manifest["release"]["tag"])
+        self.assertEqual("released", manifest["release"]["status"])
         self.assertEqual("saed-standalone", manifest["release"]["profile_id"])
+
+    def test_release_source_is_closed_not_a_candidate(self) -> None:
+        status = (ROOT / "docs/STATUS.md").read_text(encoding="utf-8")
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        checklist = (ROOT / "release/RELEASE_CHECKLIST.md").read_text(
+            encoding="utf-8"
+        )
+        for text in (status, readme):
+            self.assertIn("v1.2.1", text)
+            self.assertNotIn("release candidate", text.lower())
+        self.assertNotIn("- [ ]", checklist)
 
 
 if __name__ == "__main__":

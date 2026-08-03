@@ -13,7 +13,9 @@ from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 METHOD_VERSION = "1.2"
-PUBLIC_TAG = "v1.2.0"
+SOURCE_VERSION = "1.2.1"
+PUBLIC_TAG = "v1.2.1"
+RELEASE_STATUS = "released"
 PROFILE_ID = "saed-standalone"
 LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 EXPECTED_RIGHTS = {
@@ -285,10 +287,14 @@ def validate(root: Path = ROOT) -> list[str]:
             else:
                 if release.get("method_version") != METHOD_VERSION:
                     errors.append("publication manifest method version mismatch")
+                if release.get("source_version") != SOURCE_VERSION:
+                    errors.append("publication manifest source version mismatch")
                 if release.get("tag") != PUBLIC_TAG:
                     errors.append("publication manifest tag mismatch")
                 if release.get("profile_id") != PROFILE_ID:
                     errors.append("publication manifest profile ID mismatch")
+                if release.get("status") != RELEASE_STATUS:
+                    errors.append("publication manifest must record released status")
             rights = manifest.get("rights")
             if not isinstance(rights, dict):
                 errors.append("publication manifest rights must be an object")
@@ -313,6 +319,18 @@ def validate(root: Path = ROOT) -> list[str]:
                     errors.append(f"file is outside publication allowlist: {relative}")
                 for relative in extra:
                     errors.append(f"allowlisted publication file is missing: {relative}")
+
+    status_path = root / "docs/STATUS.md"
+    if status_path.is_file():
+        status_text = status_path.read_text(encoding="utf-8")
+        if PUBLIC_TAG not in status_text or "**Release state:** Public release" not in status_text:
+            errors.append("status must identify the public release and exact source tag")
+        if "release candidate" in status_text.lower():
+            errors.append("status contains stale release-candidate language")
+
+    checklist_path = root / "release/RELEASE_CHECKLIST.md"
+    if checklist_path.is_file() and "- [ ]" in checklist_path.read_text(encoding="utf-8"):
+        errors.append("release checklist contains unchecked items")
 
     for path in text_files(root):
         relative = path.relative_to(root).as_posix()

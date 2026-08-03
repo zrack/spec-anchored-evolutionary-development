@@ -290,7 +290,7 @@ Do not use SAED alone for discovery, portfolio decisions, programming-level test
 | Emergency behavior | Rehearse containment, evidence capture, and permanent remediation |
 | Tool composition | Pilot one spec-tool adapter and one repository-native adoption; measure duplicate-truth burden |
 | Assurance mapping | Publish explicit, non-claiming task mappings to selected standards |
-| Public adoption | Verify the hosted Apache-2.0 release and observe an external contributor trial |
+| Public adoption | Observe an external contributor trial against the verified Apache-2.0 release |
 
 Publish negative and zero-delta findings.
 

@@ -6,6 +6,15 @@ Notable changes to the public methodology are recorded here.
 
 - No changes recorded.
 
+## [1.2.1] - 2026-08-02
+
+- Closed the publication manifest, status, evidence, claim, and release
+  checklist as a public release rather than a release candidate.
+- Made the live-host verification boundary explicit: immutable source records
+  the release contract while an external receipt records exact commit,
+  annotated tag-object, workflow, and archive identities.
+- Changed no normative SAED method semantics or portable profile behavior.
+
 ## [1.2.0] - 2026-08-02
 
 - Established the standalone public SAED distribution and `saed-standalone` profile.

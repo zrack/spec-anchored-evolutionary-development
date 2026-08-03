@@ -6,7 +6,8 @@ The roadmap contains future work only. Dates are not commitments.
 
 - Confirm the release archive carries the exact Apache-2.0 `LICENSE` file and
   that no new material requires a `NOTICE` file or additional rights record.
-- Complete hosted-repository and tag verification for `v1.2.0`.
+- Revalidate hosted repository, tag, workflow, archive, and license identity on
+  every release upgrade.
 - Capture the first external adopter or contributor walkthrough.
 
 ## Adoption evidence

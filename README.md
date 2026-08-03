@@ -93,9 +93,14 @@ Integration is optional. External tools must not become hidden prerequisites or 
 
 ## Status and release boundary
 
-This repository prepares SAED `1.2` for the public `v1.2.0` release line. Local validation can establish distribution consistency; it cannot establish hosted CI, public availability, external adoption, or methodology effectiveness.
+SAED `1.2` is publicly released under source tag
+[`v1.2.1`](https://github.com/zrack/spec-anchored-evolutionary-development/tree/v1.2.1).
+This patch closes the release-state records without changing the method. Local
+validation establishes distribution consistency; exact hosted refs and checks
+must still be read directly because an immutable source commit cannot
+self-record its own commit, tag-object, or workflow-run identity.
 
-The whole repository is licensed under the [Apache License, Version 2.0](LICENSE). The [license decision](LICENSE_DECISION.md) records the scope, Apache-2.0 Section 5 inbound contribution terms, absence of a `NOTICE` file and per-file headers, and the separate trademark boundary. Licensing this source does not establish that the repository or intended tag has been published on a host.
+The whole repository is licensed under the [Apache License, Version 2.0](LICENSE). The [license decision](LICENSE_DECISION.md) records the scope, Apache-2.0 Section 5 inbound contribution terms, absence of a `NOTICE` file and per-file headers, and the separate trademark boundary. Publication, licensing, external adoption, and method effectiveness remain separate claims.
 
 ## Contributing
 

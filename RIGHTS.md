@@ -36,5 +36,5 @@ with primary-source links. Avoid copied marketing text and long quotations.
 
 Repository visibility, a source tag, licensing, adoption, certification, and
 methodology effectiveness are separate claims. The license is established in
-the local source; hosted publication and tag claims remain pending until
-directly observed and recorded in the publication checklist.
+the source and the hosted artifact is checked during publication. Hosted refs
+remain mutable facts that adopters must recheck directly.

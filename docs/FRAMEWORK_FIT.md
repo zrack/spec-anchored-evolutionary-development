@@ -128,7 +128,7 @@ SAED deliberately leaves these capabilities to adjacent processes:
 - mature installer, IDE integration, or execution engine;
 - task-level mappings to specialist assurance standards;
 - public contributor and adopter feedback;
-- hosted release and independent adopter evidence.
+- independent adopter and comparative outcome evidence.
 
 These are not reasons to make SAED absorb a whole SDLC. They are connection requirements: the adoption profile names which external capability owns each applicable gap.
 

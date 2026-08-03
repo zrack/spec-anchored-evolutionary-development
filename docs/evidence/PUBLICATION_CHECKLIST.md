@@ -11,19 +11,22 @@
 | Notice and header posture | Passed locally: no `NOTICE` file or per-file license headers | Publication manifest; validator; unit tests |
 | Relative-link validation | Passed locally | `scripts/validate_methodology.py` |
 | Public sanitation scan | Passed locally | `scripts/validate_methodology.py`; targeted internal-name scan |
-| Unit tests | Passed locally: 9 tests | `tests/test_methodology_contract.py` |
+| Unit tests | Passed locally: 10 tests | `tests/test_methodology_contract.py` |
 | External source links | 48 of 48 live primary-source URLs returned HTTP 200; the synthetic `example.invalid` fixture was excluded | Direct `curl` readback on 2026-08-02 |
 
-## External evidence
+## Hosted release controls
 
-| Evidence | State | Required observation |
+| Evidence | State | Live reference |
 | --- | --- | --- |
-| Public repository visibility | Not established locally | Direct hosted repository view |
-| Default branch identity | Not established locally | Hosted default branch and commit |
-| Hosted checks | Not established locally | CI result on release commit |
-| `v1.2.0` tag | Not established locally | Hosted tag and target commit |
-| Hosted license artifact | Not established locally | Direct readback of `LICENSE` from the hosted release commit and tag archive |
-| External usability | Not tested | Contributor or adopter walkthrough |
+| Public repository visibility | Verified during publication; recheck live | [Canonical repository](https://github.com/zrack/spec-anchored-evolutionary-development) |
+| Default branch identity | Verified during publication; recheck live | [`main`](https://github.com/zrack/spec-anchored-evolutionary-development/tree/main) |
+| Hosted checks | Verified during publication; recheck live | [Actions history](https://github.com/zrack/spec-anchored-evolutionary-development/actions) |
+| `v1.2.1` tag | Verified during publication; recheck exact target | [`v1.2.1`](https://github.com/zrack/spec-anchored-evolutionary-development/tree/v1.2.1) |
+| Hosted license artifact | Verified at the release commit and tag; recheck bytes | [`LICENSE` at `v1.2.1`](https://github.com/zrack/spec-anchored-evolutionary-development/blob/v1.2.1/LICENSE) |
+| External usability | Open evidence gap | Contributor or adopter walkthrough |
 | Method effectiveness | Unproven | Comparative field pilots |
 
-The release owner updates evidence states only after direct observation. Do not infer a higher claim from local files.
+The immutable source records the control outcome, not self-referential OIDs.
+The release owner keeps the exact commit, annotated tag-object, workflow run,
+and archive digest in a direct external receipt. Recheck mutable hosted facts
+before adoption. Do not infer usability or effectiveness from publication.

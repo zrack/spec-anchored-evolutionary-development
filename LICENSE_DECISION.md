@@ -52,6 +52,8 @@ policy has been established.
 
 ## Release effect
 
-The rights decision is complete in this source tree. It does not establish
-hosted repository visibility, hosted checks, or the existence or target of the
-intended `v1.2.0` tag; those publication facts require direct observation.
+The rights decision is complete in this source tree and applies to public
+release `v1.2.1`. Licensing remains separate from repository visibility,
+hosted checks, adoption, and effectiveness. Hosted refs and workflow results
+require direct observation; the immutable source does not self-authenticate
+those mutable facts.
