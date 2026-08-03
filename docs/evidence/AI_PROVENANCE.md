@@ -1,6 +1,6 @@
 # AI provenance
 
-AI assistance was used to inspect source relationships, synthesize comparative notes, draft documentation, and create dependency-free validation code for the 1.2 public package.
+AI assistance supported source inspection, comparative synthesis, documentation drafting, the editable public overview graphic, and dependency-free validation code. This applies to the 1.2 public package and the later documentation refinement.
 
 ## Authority boundary
 

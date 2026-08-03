@@ -1,9 +1,11 @@
 # Status
 
 **Method version:** 1.2
+**Method maturity:** Working standard
 **Portable profile:** `saed-standalone`
-**Source tag:** `v1.2.1`
+**Latest tagged source:** `v1.2.1`
 **Release state:** Public release
+**Mainline state:** Unreleased documentation refinement
 **Current gate:** First external adopter walkthrough
 
 ## Established for this release
@@ -14,14 +16,26 @@
 - Distribution validation and sanitation checks are included.
 - Apache-2.0 is selected for the whole repository; the root `LICENSE` matches
   the official unmodified text, and Section 5 governs inbound contributions.
-- `python3 scripts/run_checks.py` passes: 47 allowlisted files, 10 unit tests,
-  and Python syntax validation.
+- `python3 scripts/run_checks.py` passes: 50 mainline-allowlisted files, 11 unit
+  tests, and Python syntax validation.
 - The publication manifest records source version `1.2.1`, tag `v1.2.1`, and
-  `released` status.
+  `released` status without absorbing later mainline-only files.
 - The release procedure verifies the public repository, default branch, tag,
   hosted workflow, tagged archive, and hosted license. Exact OIDs and workflow
   URLs are retained in direct external receipts because embedding them would
   change the immutable source commit they identify.
+
+## Unreleased documentation refinement
+
+- The README now provides an adoption-oriented visual overview and direct paths
+  to adoption, comparison, and framework-fit guidance.
+- `release/mainline-allowlist.json` owns the exact current source inventory;
+  `release/publication-manifest.json` remains the historical `v1.2.1` release
+  inventory. `ADR-0003` records the boundary and next-release handoff.
+- The public status language distinguishes a versioned working standard from a
+  published distribution. This changes no normative SAED 1.2 rule.
+- The latest tagged source remains `v1.2.1`; consult `CHANGELOG.md` for changes
+  on the main branch after that tag.
 
 ## Evidence still open
 

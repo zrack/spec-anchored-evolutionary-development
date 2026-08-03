@@ -4,7 +4,19 @@ Notable changes to the public methodology are recorded here.
 
 ## [Unreleased]
 
-- No changes recorded.
+- Reworked the public README as an adoption-oriented landing page with direct
+  paths to the adoption guide, comparison brief, framework fit, quickstart, and
+  normative method.
+- Added an editable SVG operating map that shows the minimum loop, the SAED
+  control seam, and the boundaries with upstream and companion practices.
+- Separated the immutable `v1.2.1` publication manifest from the exact
+  unreleased-mainline allowlist and added a tagged-tree regression check when
+  Git tag metadata is available.
+- Added a concise decision guide explaining when SAED fills a gap, when it
+  should compose with an existing practice, and when another named layer would
+  only duplicate authority.
+- Distinguished method maturity (`Working standard`) from distribution state
+  (`Public release`) without changing the SAED 1.2 method semantics.
 
 ## [1.2.1] - 2026-08-02
 

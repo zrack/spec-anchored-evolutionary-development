@@ -31,4 +31,6 @@
 - [Source ledger](evidence/SOURCE_LEDGER.md)
 - [AI provenance](evidence/AI_PROVENANCE.md)
 - [Publication checklist](evidence/PUBLICATION_CHECKLIST.md)
-- [Publication manifest](../release/publication-manifest.json)
+- [Current mainline allowlist](../release/mainline-allowlist.json)
+- [Tagged publication manifest](../release/publication-manifest.json)
+- [Release-inventory decision](decisions/0003-separate-tagged-and-mainline-inventories.md)

@@ -31,7 +31,7 @@ Run:
 python3 scripts/run_checks.py
 ```
 
-The command validates required files and sections, versions, the publication manifest, relative links, profile semantics, JSON/YAML-adjacent text constraints, and public sanitation. It also runs the unit tests.
+The command validates required files and sections, versions, the tagged-release manifest, the exact current mainline allowlist, relative links, profile semantics, JSON/YAML-adjacent text constraints, and public sanitation. When the pinned Git tag is available locally, it also compares the historical manifest with that tagged tree. The command then runs the unit tests.
 
 Local success is not hosted CI, external adoption, legal advice, or publication evidence.
 

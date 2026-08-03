@@ -7,6 +7,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import subprocess
 import sys
 from typing import Iterable
 
@@ -16,6 +17,7 @@ METHOD_VERSION = "1.2"
 SOURCE_VERSION = "1.2.1"
 PUBLIC_TAG = "v1.2.1"
 RELEASE_STATUS = "released"
+MAINLINE_STATUS = "unreleased"
 PROFILE_ID = "saed-standalone"
 LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 EXPECTED_RIGHTS = {
@@ -57,11 +59,14 @@ REQUIRED_FILES = (
     "docs/INTEGRATION_INTERFACES.md",
     "docs/QUICKSTART.md",
     "docs/STATUS.md",
+    "docs/assets/saed-overview.svg",
+    "docs/decisions/0003-separate-tagged-and-mainline-inventories.md",
     "docs/evidence/CLAIM_LEDGER.md",
     "docs/evidence/SOURCE_LEDGER.md",
     "profiles/SAED_ADOPTION_PROFILE.md",
     "profiles/saed-standalone.yaml",
     "release/RELEASE_CHECKLIST.md",
+    "release/mainline-allowlist.json",
     "release/publication-manifest.json",
     "templates/amendment.md",
     "templates/closeout.md",
@@ -166,6 +171,25 @@ def distribution_files(root: Path = ROOT) -> list[str]:
             continue
         found.append(relative.as_posix())
     return sorted(found)
+
+
+def tagged_distribution_files(
+    root: Path = ROOT, tag: str = PUBLIC_TAG
+) -> list[str] | None:
+    """Return a tagged tree when Git metadata and the requested tag are available."""
+    if not (root / ".git").exists():
+        return None
+    try:
+        result = subprocess.run(
+            ["git", "-C", str(root), "ls-tree", "-r", "--name-only", tag],
+            check=True,
+            capture_output=True,
+            text=True,
+            timeout=5,
+        )
+    except (OSError, subprocess.CalledProcessError, subprocess.TimeoutExpired):
+        return None
+    return sorted(line for line in result.stdout.splitlines() if line)
 
 
 def text_files(root: Path = ROOT) -> Iterable[Path]:
@@ -310,15 +334,46 @@ def validate(root: Path = ROOT) -> list[str]:
             if not isinstance(listed, list) or not all(isinstance(item, str) for item in listed):
                 errors.append("publication manifest files must be a string array")
             else:
-                actual = distribution_files(root)
                 if listed != sorted(set(listed)):
                     errors.append("publication manifest files must be sorted and unique")
+                tagged = tagged_distribution_files(root)
+                if tagged is not None and listed != tagged:
+                    errors.append(
+                        f"publication manifest does not match tagged tree {PUBLIC_TAG}"
+                    )
+
+    mainline_path = root / "release/mainline-allowlist.json"
+    if mainline_path.is_file():
+        try:
+            mainline = json.loads(mainline_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            errors.append(f"invalid mainline allowlist: {exc}")
+        else:
+            if mainline.get("schema") != "saed.mainline-allowlist/1":
+                errors.append("mainline allowlist schema is not saed.mainline-allowlist/1")
+            base_release = mainline.get("base_release")
+            if not isinstance(base_release, dict):
+                errors.append("mainline allowlist base_release must be an object")
+            else:
+                if base_release.get("source_version") != SOURCE_VERSION:
+                    errors.append("mainline allowlist base source version mismatch")
+                if base_release.get("tag") != PUBLIC_TAG:
+                    errors.append("mainline allowlist base tag mismatch")
+            if mainline.get("status") != MAINLINE_STATUS:
+                errors.append("mainline allowlist must record unreleased status")
+            listed = mainline.get("files")
+            if not isinstance(listed, list) or not all(isinstance(item, str) for item in listed):
+                errors.append("mainline allowlist files must be a string array")
+            else:
+                actual = distribution_files(root)
+                if listed != sorted(set(listed)):
+                    errors.append("mainline allowlist files must be sorted and unique")
                 missing = sorted(set(actual) - set(listed))
                 extra = sorted(set(listed) - set(actual))
                 for relative in missing:
-                    errors.append(f"file is outside publication allowlist: {relative}")
+                    errors.append(f"file is outside mainline allowlist: {relative}")
                 for relative in extra:
-                    errors.append(f"allowlisted publication file is missing: {relative}")
+                    errors.append(f"mainline-allowlisted file is missing: {relative}")
 
     status_path = root / "docs/STATUS.md"
     if status_path.is_file():
@@ -361,7 +416,7 @@ def main() -> int:
         return 1
     print(
         "SAED public distribution validation: PASS "
-        f"({len(distribution_files(ROOT))} allowlisted files inspected)"
+        f"({len(distribution_files(ROOT))} mainline-allowlisted files inspected)"
     )
     return 0
 

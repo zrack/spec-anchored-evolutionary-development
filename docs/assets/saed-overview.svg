@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+  <title id="title">Spec-Anchored Evolutionary Development operating map</title>
+  <desc id="desc">An authorized need moves through risk routing, a bounded packet, verifiable slices, convergence, proof, and a continuation decision. Discovery and project authorization remain upstream, while engineering tools and specialist practices remain companion systems. SAED controls the seam through packet authority, visible amendments, architecture feedback, and an evidence proof ceiling.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7FAFC"/>
+      <stop offset="1" stop-color="#EEF4F5"/>
+    </linearGradient>
+    <linearGradient id="titleBand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#17324D"/>
+      <stop offset="1" stop-color="#245F64"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#17324D" flood-opacity="0.12"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto-start-reverse" markerUnits="strokeWidth">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#5D788A"/>
+    </marker>
+    <style>
+      .font { font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      .eyebrow { font-size: 16px; font-weight: 700; letter-spacing: 2.4px; }
+      .title { font-size: 42px; font-weight: 750; letter-spacing: -0.7px; }
+      .subtitle { font-size: 20px; font-weight: 450; }
+      .step-number { font-size: 14px; font-weight: 750; letter-spacing: 1.3px; }
+      .step-title { font-size: 23px; font-weight: 750; }
+      .step-copy { font-size: 16px; font-weight: 450; }
+      .band-label { font-size: 14px; font-weight: 750; letter-spacing: 1.7px; }
+      .band-title { font-size: 24px; font-weight: 750; }
+      .band-copy { font-size: 17px; font-weight: 450; }
+      .footer { font-size: 19px; font-weight: 650; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" rx="24" fill="url(#background)"/>
+  <rect x="0" y="0" width="1440" height="184" rx="24" fill="url(#titleBand)"/>
+  <rect x="0" y="160" width="1440" height="24" fill="url(#titleBand)"/>
+  <text x="70" y="54" class="font eyebrow" fill="#A9DDD7">SAED · PUBLIC METHOD</text>
+  <text x="70" y="108" class="font title" fill="#FFFFFF">From authorized intent to evidence-backed continuation</text>
+  <text x="70" y="148" class="font subtitle" fill="#D8E7EA">A risk-proportional control seam across specification, implementation, release, and outcome learning</text>
+
+  <text x="70" y="224" class="font eyebrow" fill="#476579">THE MINIMUM LOOP</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="252" width="170" height="172" rx="16" fill="#FFFFFF" stroke="#C6D5DE"/>
+    <rect x="240" y="252" width="170" height="172" rx="16" fill="#E9F4F3" stroke="#8AB8B4"/>
+    <rect x="425" y="252" width="170" height="172" rx="16" fill="#FFFFFF" stroke="#C6D5DE"/>
+    <rect x="610" y="252" width="170" height="172" rx="16" fill="#FFFFFF" stroke="#C6D5DE"/>
+    <rect x="795" y="252" width="170" height="172" rx="16" fill="#FFFFFF" stroke="#C6D5DE"/>
+    <rect x="980" y="252" width="170" height="172" rx="16" fill="#FFF4D8" stroke="#DDB75D"/>
+    <rect x="1165" y="252" width="220" height="172" rx="16" fill="#E8EEF5" stroke="#8FA9BD"/>
+  </g>
+
+  <g stroke="#5D788A" stroke-width="3" fill="none" marker-end="url(#arrow)">
+    <line x1="225" y1="338" x2="237" y2="338"/>
+    <line x1="410" y1="338" x2="422" y2="338"/>
+    <line x1="595" y1="338" x2="607" y2="338"/>
+    <line x1="780" y1="338" x2="792" y2="338"/>
+    <line x1="965" y1="338" x2="977" y2="338"/>
+    <line x1="1150" y1="338" x2="1162" y2="338"/>
+  </g>
+
+  <g class="font">
+    <text x="75" y="281" class="step-number" fill="#668196">01</text>
+    <text x="75" y="318" class="step-title" fill="#17324D">Authorize</text>
+    <text x="75" y="352" class="step-copy" fill="#496576">
+      <tspan x="75" dy="0">Need, owner,</tspan>
+      <tspan x="75" dy="23">boundary</tspan>
+    </text>
+
+    <text x="260" y="281" class="step-number" fill="#31726F">02</text>
+    <text x="260" y="318" class="step-title" fill="#245F64">Route</text>
+    <text x="260" y="352" class="step-copy" fill="#3D686B">
+      <tspan x="260" dy="0">Choose rigor</tspan>
+      <tspan x="260" dy="23">L1 · L2 · L3</tspan>
+    </text>
+
+    <text x="445" y="281" class="step-number" fill="#668196">03</text>
+    <text x="445" y="318" class="step-title" fill="#17324D">Baseline</text>
+    <text x="445" y="352" class="step-copy" fill="#496576">
+      <tspan x="445" dy="0">Bounded change</tspan>
+      <tspan x="445" dy="23">packet</tspan>
+    </text>
+
+    <text x="630" y="281" class="step-number" fill="#668196">04</text>
+    <text x="630" y="318" class="step-title" fill="#17324D">Build</text>
+    <text x="630" y="352" class="step-copy" fill="#496576">
+      <tspan x="630" dy="0">Verifiable</tspan>
+      <tspan x="630" dy="23">slices</tspan>
+    </text>
+
+    <text x="815" y="281" class="step-number" fill="#668196">05</text>
+    <text x="815" y="318" class="step-title" fill="#17324D">Converge</text>
+    <text x="815" y="352" class="step-copy" fill="#496576">
+      <tspan x="815" dy="0">Intent, code,</tspan>
+      <tspan x="815" dy="23">tests, docs</tspan>
+    </text>
+
+    <text x="1000" y="281" class="step-number" fill="#9B6A0A">06</text>
+    <text x="1000" y="315" class="font" font-size="20" font-weight="750" fill="#6D4C08">Evidence gates</text>
+    <text x="1000" y="344" class="step-copy" fill="#735C29">
+      <tspan x="1000" dy="0">Verify change</tspan>
+      <tspan x="1000" dy="21">Observe release</tspan>
+      <tspan x="1000" dy="21">Validate outcome</tspan>
+    </text>
+    <text x="1000" y="408" class="font" font-size="10" font-weight="700" letter-spacing="0.2" fill="#8B671B">RELEASE NEEDS AUTHORITY</text>
+
+    <text x="1185" y="281" class="step-number" fill="#536F88">07</text>
+    <text x="1185" y="318" class="step-title" fill="#17324D">Decide</text>
+    <text x="1185" y="352" class="step-copy" fill="#496576">
+      <tspan x="1185" dy="0">Accept · amend · defer</tspan>
+      <tspan x="1185" dy="23">· stop · continue</tspan>
+    </text>
+  </g>
+
+  <path d="M 1275 433 C 1275 502, 325 502, 325 433" fill="none" stroke="#72A4A0" stroke-width="3" stroke-dasharray="7 7" marker-end="url(#arrow)"/>
+  <rect x="498" y="457" width="604" height="42" rx="21" fill="#F7FAFC" stroke="#B8CCC9"/>
+  <text x="800" y="484" text-anchor="middle" class="font step-copy" fill="#3E6B69">Observed outcomes and material learning shape the next bounded decision</text>
+
+  <text x="70" y="557" class="font eyebrow" fill="#476579">THE CONNECTION MODEL</text>
+
+  <g filter="url(#shadow)">
+    <rect x="55" y="585" width="330" height="198" rx="18" fill="#FFFFFF" stroke="#C6D5DE"/>
+    <rect x="440" y="565" width="560" height="238" rx="20" fill="#17324D" stroke="#17324D"/>
+    <rect x="1055" y="585" width="330" height="198" rx="18" fill="#FFFFFF" stroke="#C6D5DE"/>
+  </g>
+
+  <g class="font">
+    <text x="85" y="622" class="band-label" fill="#668196">UPSTREAM OWNS</text>
+    <text x="85" y="660" class="band-title" fill="#17324D">Why this project?</text>
+    <text x="85" y="697" class="band-copy" fill="#496576">
+      <tspan x="85" dy="0">Discovery · selection · investment</tspan>
+      <tspan x="85" dy="27">Project authority · accountable owner</tspan>
+      <tspan x="85" dy="27">Problem and outcome evidence</tspan>
+    </text>
+
+    <text x="475" y="608" class="band-label" fill="#A9DDD7">SAED CONTROLS THE SEAM</text>
+    <text x="475" y="650" class="band-title" fill="#FFFFFF">What may change—and what can be claimed?</text>
+    <text x="475" y="693" class="band-copy" fill="#D8E7EA">
+      <tspan x="475" dy="0">Declared packet authority · visible material amendments</tspan>
+      <tspan x="475" dy="29">Architecture constraints in · verified deltas back</tspan>
+      <tspan x="475" dy="29">Evidence classes · proof ceiling · truthful closeout</tspan>
+    </text>
+
+    <text x="1085" y="622" class="band-label" fill="#668196">COMPANIONS OWN</text>
+    <text x="1085" y="660" class="band-title" fill="#17324D">How work gets done</text>
+    <text x="1085" y="697" class="band-copy" fill="#496576">
+      <tspan x="1085" dy="0">Spec tools · coding · test technique</tspan>
+      <tspan x="1085" dy="27">CI/CD · observability · operations</tspan>
+      <tspan x="1085" dy="27">Security and specialist assurance</tspan>
+    </text>
+  </g>
+
+  <line x1="389" y1="684" x2="436" y2="684" stroke="#5D788A" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <line x1="1004" y1="684" x2="1051" y2="684" stroke="#5D788A" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+  <rect x="55" y="828" width="1330" height="45" rx="22" fill="#DCEBE9"/>
+  <text x="720" y="857" text-anchor="middle" class="font footer" fill="#245F64">Map existing controls. Add SAED only where handoffs leave intent, architecture, decisions, or evidence ambiguous.</text>
+</svg>

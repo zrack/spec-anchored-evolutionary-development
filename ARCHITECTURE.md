@@ -35,7 +35,7 @@ flowchart TB
 | Optional interface semantics | `docs/INTEGRATION_INTERFACES.md` | Adapter code and external lifecycle state remain external |
 | Comparative claims | `docs/COMPARISON_BRIEF.md` and `docs/evidence/` | Positioning is not performance proof |
 | Future work | `ROADMAP.md` | Completed work moves to `CHANGELOG.md` |
-| Distribution contract | `release/publication-manifest.json` and `scripts/` | Structural validation cannot prove publication or adoption |
+| Distribution contract | Tagged `release/publication-manifest.json`, current `release/mainline-allowlist.json`, and `scripts/` | Structural validation cannot prove publication or adoption |
 
 ## Repository flow
 
@@ -75,7 +75,8 @@ Extensions must preserve standalone operability, version pins, explicit authorit
 - Local verification, release operation, outcome validation, rights, and publication are separate claims.
 - Public examples remain neutral and contain no private topology or local identifiers.
 - Optional tools do not become hidden dependencies.
-- The release allowlist excludes derived, local, and private artifacts.
+- The tagged-release manifest and current mainline allowlist exclude derived,
+  local, and private artifacts.
 
 ## Failure and recovery
 
@@ -83,4 +84,6 @@ Extensions must preserve standalone operability, version pins, explicit authorit
 - A new integration that creates duplicate truth is removed or revised before release.
 - A profile upgrade that breaks an adopter is not automatic; the adopter remains pinned until it records a migration.
 - Missing hosted, runtime, adoption, rights, or publication evidence remains visible rather than inferred.
-- This repository can be reconstructed from the publication manifest and tagged source release.
+- A tagged distribution can be reconstructed from the publication manifest at
+  that tag and the tagged source. Unreleased mainline uses its own exact
+  allowlist so later files are not attributed to the historical release.

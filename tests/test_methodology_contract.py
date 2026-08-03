@@ -30,11 +30,27 @@ class MethodologyContractTests(unittest.TestCase):
         self.assertIn("integrations_required: false", profile)
         self.assertIn("standalone_path_required: true", profile)
 
-    def test_publication_manifest_is_an_exact_allowlist(self) -> None:
+    def test_mainline_allowlist_is_exact(self) -> None:
+        allowlist = json.loads(
+            (ROOT / "release/mainline-allowlist.json").read_text(encoding="utf-8")
+        )
+        self.assertEqual(validator.distribution_files(ROOT), allowlist["files"])
+        self.assertEqual("unreleased", allowlist["status"])
+
+    def test_publication_manifest_matches_the_tagged_tree_when_available(self) -> None:
         manifest = json.loads(
             (ROOT / "release/publication-manifest.json").read_text(encoding="utf-8")
         )
-        self.assertEqual(validator.distribution_files(ROOT), manifest["files"])
+        self.assertNotIn("docs/assets/saed-overview.svg", manifest["files"])
+        self.assertNotIn(
+            "docs/decisions/0003-separate-tagged-and-mainline-inventories.md",
+            manifest["files"],
+        )
+        self.assertNotIn("release/mainline-allowlist.json", manifest["files"])
+        tagged = validator.tagged_distribution_files(ROOT)
+        if tagged is None:
+            self.skipTest("tagged Git tree is not available in this checkout")
+        self.assertEqual(tagged, manifest["files"])
 
     def test_license_is_the_unmodified_official_apache_2_0_text(self) -> None:
         license_bytes = (ROOT / "LICENSE").read_bytes()

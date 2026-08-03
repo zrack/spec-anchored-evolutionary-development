@@ -3,7 +3,8 @@
 ## Local source gate
 
 - [x] `python3 scripts/run_checks.py` passes.
-- [x] Publication manifest exactly matches the repository allowlist.
+- [x] At release, the publication manifest exactly matched the `v1.2.1` tagged
+  tree. Unreleased mainline inventory is tracked separately.
 - [x] All public Markdown links resolve locally or use an explicit external URL.
 - [x] Examples contain no personal names, private topology, credentials, or machine paths.
 - [x] Method, profile, changelog, status, and tag versions agree.
