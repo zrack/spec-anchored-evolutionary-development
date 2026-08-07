@@ -24,6 +24,14 @@ class MethodologyContractTests(unittest.TestCase):
         for context in ("`independent`", "`team`", "`governed`"):
             self.assertIn(context, method)
 
+    def test_mainline_method_defines_proportional_work_package_authority(self) -> None:
+        method = (ROOT / "DEVELOPMENT_METHODOLOGY.md").read_text(encoding="utf-8")
+        self.assertIn(f"**Version:** {validator.MAINLINE_METHOD_VERSION}", method)
+        self.assertIn("Amendment materiality and candidate lifecycle", method)
+        self.assertIn("Review boundary and evidence identity", method)
+        self.assertIn("Gate multiplication", method)
+        self.assertIn("ordinary local commit", method)
+
     def test_portable_profile_does_not_require_integrations(self) -> None:
         profile = (ROOT / "profiles/saed-standalone.yaml").read_text(encoding="utf-8")
         self.assertIn("profile_id: saed-standalone", profile)

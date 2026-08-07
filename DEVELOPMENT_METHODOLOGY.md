@@ -2,8 +2,8 @@
 
 ## A bounded, evidence-gated method for evolving software safely
 
-**Version:** 1.2
-**Status:** Working standard
+**Version:** 1.3 candidate
+**Status:** Unreleased working standard
 **Profile:** `saed-standalone`
 **Formalized:** 2026-08-02
 **Portability:** Tool-, language-, team-size-, and domain-independent
@@ -12,7 +12,7 @@
 
 Spec-Anchored Evolutionary Development (SAED) is a method for turning an authorized need into a verified, observable, and eventually validated software outcome without freezing learning or allowing implementation to rewrite history.
 
-Every meaningful change begins with a bounded packet. The packet states the outcome, scope, non-goals, invariants, acceptance criteria, architecture delta, risks, and evidence plan at the minimum rigor the change requires. Implementation proceeds in independently verifiable slices. Material discoveries change the active contract through visible amendments. Accepted packets become historical records. Current architecture is updated from verified implementation, not forecast. Technical verification, operational proof, and outcome validation remain separate claims.
+Every meaningful change begins with a bounded packet. The packet states the outcome, scope, non-goals, invariants, acceptance criteria, architecture delta, risks, authority boundary, and evidence plan at the minimum rigor the change requires. One work-package authorization normally covers its reversible local implementation, focused verification, repair, documentation, and ordinary commit steps. Material discoveries change the active contract through visible amendments; routine findings inside that contract do not require a new packet or approval turn. Accepted packets become historical records. Current architecture is updated from verified implementation, not forecast. Technical verification, operational proof, and outcome validation remain separate claims.
 
 In one sentence:
 
@@ -88,6 +88,8 @@ The smallest acceptable installation has:
 5. Evidence appropriate to the routed risk.
 6. A visible record of material changes to intent.
 7. A closeout state and continuation point.
+8. One explicit work-package authority boundary that distinguishes included
+   local delivery steps from separately gated consequential actions.
 
 Everything else is an implementation choice or domain-specific strengthening.
 
@@ -168,7 +170,17 @@ Process cost must be proportional to consequence, irreversibility, and uncertain
 
 ### 3. Treat the packet as a bounded change contract
 
-The packet authorizes consideration of a defined outcome and scope. It does not confer every later execution or external-action authorization.
+The packet authorizes the defined outcome and scope at its stated authority
+level. Unless the packet says otherwise, authorization to build a bounded,
+reversible local work package includes its normal planning, implementation,
+focused tests, in-scope repair, documentation, staging, and ordinary local
+commit. Do not manufacture a new approval gate for each of those mechanics.
+
+Deployment, publication, external contact, spending, credentials, live data,
+destructive migration, protected-branch merge, and acceptance of consequential
+risk remain separately authorized. A new owner decision is also required when
+the outcome, scope, invariant, architecture boundary, risk class, proof ceiling,
+or authority boundary materially changes.
 
 ### 4. Name each canonical truth
 
@@ -319,6 +331,13 @@ Build the minimum code and documentation required by the authorized slice. Prese
 
 Demonstrate acceptance and invariant preservation. Start with focused checks, then add regression, migration, performance, security, accessibility, recovery, or operational evidence required by the routed risk.
 
+Place review at the smallest coherent decision boundary. Ordinary second-pass
+review is sufficient for familiar, reversible work. Use a fresh-context or
+independent reviewer when consequence, unfamiliarity, uncertainty, separation
+of duties, or susceptibility to builder assumptions justifies the extra cost.
+Review the working behavior and its highest-risk claims, not every intermediate
+administrative artifact.
+
 ### 9. Converge
 
 Compare packet, decisions, tasks, implementation, tests, current architecture, and documentation. Resolve each contradiction at the artifact that owns the truth. Record specified-versus-shipped differences.
@@ -418,6 +437,27 @@ Link to evidence instead of copying long logs into the packet.
 - Correcting wording without changing meaning needs no amendment.
 - Once accepted, the packet is historical. Later intent uses a linked follow-on or superseding packet.
 
+### Amendment materiality and candidate lifecycle
+
+An amendment is required when learning changes a decision-relevant promise:
+the outcome, scope or non-goals, invariant, critical acceptance criterion,
+architecture or data boundary, material risk, recovery strategy, proof ceiling,
+or authority. Record the change once in the active packet or one linked
+amendment; do not create planning, implementation, acceptance, staging, and
+commit successors for the same unchanged decision.
+
+A defect found before the candidate decision boundary is repaired and
+reverified inside the authorized work package when the repair stays within
+scope and risk. Record the finding in the change or closeout history. The
+working candidate remains mutable until it is deliberately presented for a
+decision.
+
+An immutable successor is required only when the earlier object has already
+served as accepted decision, release, audit, regulatory, or other protected
+evidence. Preserve its identity and verdict, then create one successor for the
+changed decision. A draft hash or reviewer request does not by itself turn all
+working files into permanent evidence.
+
 ### Specified versus shipped
 
 Every `L2` and `L3` closeout records what shipped as planned, changed through amendment, was deferred, was abandoned or superseded, and remains in operational or real-use validation.
@@ -439,6 +479,19 @@ The **proof ceiling** permits a claim only at the highest class directly support
 - real-user or operator evidence supports outcome validation.
 
 Rights, publication, regulatory, and independent-assurance claims have their own authorities. They are never inferred from technical proof.
+
+### Review boundary and evidence identity
+
+Default evidence identity to the repository commit, reviewed diff, test output,
+and linked source artifacts. Add custom manifests, byte-level inventories,
+environment-tree identities, or append-only receipts only when the routed risk
+requires them. Prefer semantic identities such as runtime version, lockfile,
+schema, and protected inputs over volatile host metadata.
+
+Fresh context is a bias-control technique, not an authority state. It can
+challenge a candidate, but it cannot authorize implementation, release, or
+external action. One strong review of a coherent candidate is normally more
+useful than repeated reviews of planning, staging, and bookkeeping steps.
 
 ### Zero-delta outcome
 
@@ -571,6 +624,15 @@ The portable interface model is defined in `docs/INTEGRATION_INTERFACES.md`. No 
 - Do not backfill history to create an appearance of compliance.
 - Split a packet when sections have different owners or lifecycles, not because a template is long.
 - No artifact may conceal missing authorization, evidence, or critical risk.
+- One authorized work package should reach working behavior before spawning
+  successor governance artifacts, unless an actual safety or authority blocker
+  prevents implementation.
+- Do not split planning, implementation, verification, repair, staging, and an
+  ordinary local commit into separate owner decisions when scope and risk are
+  unchanged.
+- If process artifacts or approval turns are growing while no user-visible
+  behavior, risk reduction, or decision quality improves, stop, consolidate
+  the record, and reroute the work at lower ceremony or higher explicit risk.
 
 ## Common failure modes
 
@@ -604,6 +666,18 @@ Large test counts or checklists substitute for evidence of the actual risk.
 
 **Control:** map each critical criterion and risk to evidence capable of falsifying it.
 
+### Gate multiplication
+
+Every local mechanic becomes a separately frozen packet, fresh review, owner
+acceptance, authorization receipt, and successor even though outcome, scope,
+risk, and authority have not changed. Delivery stops while governance continues
+to generate internally consistent evidence about itself.
+
+**Control:** authorize one coherent work package, keep the candidate mutable
+until its decision boundary, repair in-scope findings without new authority,
+and reserve separate gates for material contract changes or consequential
+external actions.
+
 ### Architecture by feature
 
 Each change is locally sensible while the whole system duplicates state, concepts, or controls.
@@ -630,6 +704,7 @@ Changes to SAED follow SAED:
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.3 candidate | 2026-08-07 | Made work-package authority cover normal reversible local delivery, defined amendment materiality and candidate mutability, placed fresh review at coherent risk-based decision boundaries, and added controls against gate multiplication. Unreleased. |
 | 1.2 | 2026-08-02 | Made standalone adoption the canonical public boundary; separated change rigor from independent/team/governed adoption context; defined the minimum standalone loop and generic optional interfaces. |
 | 1.1 | 2026-08-02 | Added the project-entry boundary, release observation, status transitions, versioned adoption profiles, and public-example sanitation. |
 | 1.0 | 2026-08-02 | Formalized three rigor levels, architecture-impact controls, traceability, evidence classes, lifecycle states, and reusable packets. |

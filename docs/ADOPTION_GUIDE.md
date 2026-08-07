@@ -93,8 +93,20 @@ After a pilot, measure both benefit and cost:
 - recovery evidence captured;
 - shipped-but-unvalidated changes still visible;
 - reviewer judgment on clarity versus ceremony.
+- time from authorization to the first working user- or operator-visible slice;
+- number of owner approval turns that changed scope, risk, or authority versus
+  turns that only advanced a mechanical step;
+- governance artifact volume and maintenance time relative to implementation
+  and useful verification; and
+- whether legacy checks rejected an authorized state because the adoption
+  contract was not reconciled with the delivery decision.
 
 A zero-delta result is legitimate: if existing practice already supplies the same discipline, keep it and document the mapping instead of adding files.
+
+If a pilot generates repeated packet successors or owner turns without a
+material contract change, consolidate the evidence before continuing. Preserve
+the findings, then replace the repeated gates with one coherent work-package
+authority and one risk-matched review boundary.
 
 ## Upgrade the profile
 

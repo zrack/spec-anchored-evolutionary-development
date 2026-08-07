@@ -42,6 +42,12 @@ A mature delivery system may already answer the same questions with issues, test
 
 The smallest useful installation needs one declared authority for packet state, one accountable decision owner, an explicit rigor decision, acceptance evidence appropriate to the risk, a visible record of material learning, and a truthful closeout with a continuation point.
 
+One bounded authorization normally carries reversible local work through
+implementation, focused verification, in-scope repair, documentation, and an
+ordinary local commit. SAED adds another owner gate when the contract, risk, or
+consequence changes—not merely because the next step is called planning,
+review, staging, or commit.
+
 ## Two independent axes
 
 SAED separates the consequence of a **change** from the operating context of the **adopter**.

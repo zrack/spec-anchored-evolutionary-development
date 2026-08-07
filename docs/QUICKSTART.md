@@ -44,16 +44,26 @@ For a first `L2` pilot, answer at least:
 6. Which slice can be built and reviewed first?
 7. How will it be reversed?
 8. What proof would support release and real-use validation?
+9. Which local build, test, repair, documentation, and ordinary commit actions
+   are covered by this work package, and which consequential actions remain
+   separate human gates?
 
 ## 4. Baseline before meaningful implementation
 
 Record the reviewed starting revision, date, and decision authority. Baseline means “this is the shared starting contract,” not “learning is forbidden.”
 
-When implementation reveals a material mistake or better decision, add an [amendment](../templates/amendment.md). Do not silently rewrite the original decision path.
+When implementation changes a decision-relevant promise, add an
+[amendment](../templates/amendment.md). Repair an in-scope defect and rerun its
+evidence without opening a new packet or approval turn. Do not silently rewrite
+the original decision path.
 
 ## 5. Build one coherent slice
 
 Implement only the authorized slice. Gather the smallest evidence capable of falsifying its acceptance criteria and important risks.
+
+Keep the working candidate mutable until the coherent slice is ready for its
+decision review. Use fresh context when risk or builder assumptions justify it,
+not as a mandatory review of every intermediate artifact.
 
 Keep these claims separate:
 
@@ -93,3 +103,8 @@ The example is `L2` because it adds a durable workflow across domain and interfa
 ## Do not adopt more than you need
 
 Do not rename sound existing issues, tests, architecture records, runbooks, or releases. Map them to SAED artifact roles first. Add a new artifact only when the current system lacks an authority or decision trail the risk requires.
+
+One accepted packet should normally carry a reversible local slice through
+implementation, focused verification, in-scope repair, documentation, staging,
+and ordinary local commit. Ask again when the contract or consequence changes,
+not merely because the next mechanical step has a different verb.

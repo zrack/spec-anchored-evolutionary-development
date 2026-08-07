@@ -25,6 +25,13 @@
 
 ## Architecture and documentation reconciliation
 
+## Process proportionality
+
+Record approval turns, material amendments, time to first working behavior,
+useful findings, false blockers, duplicated evidence, and any legacy check that
+contradicted the authorized state. State what should be retained, simplified,
+or removed before the next work package.
+
 ## Rollback or recovery state
 
 ## External references

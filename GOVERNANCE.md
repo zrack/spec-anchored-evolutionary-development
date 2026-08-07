@@ -25,7 +25,13 @@ Maintainer authorization is required for:
 
 ## Work-package contract
 
-Every nontrivial repository change records a stable ID, outcome, owner, exact paths, non-goals, dependencies, evidence cutoff, acceptance checks, risks, reviewer focus, and continuation point.
+Every nontrivial repository change records a stable ID, outcome, owner, exact
+paths, non-goals, dependencies, evidence cutoff, acceptance checks, risks,
+reviewer focus, authority boundary, and continuation point. Approval of that
+bounded work package covers normal reversible local implementation,
+verification, in-scope repair, documentation, staging, and ordinary commit.
+New approval is required for a material contract change or a maintainer gate,
+not for each mechanical step.
 
 ## Escalation
 

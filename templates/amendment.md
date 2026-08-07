@@ -7,6 +7,11 @@
 
 ## Discovery or changed condition
 
+State which decision-relevant promise changed. An in-scope implementation
+finding that leaves outcome, scope, invariants, critical acceptance,
+architecture, risk, recovery, proof ceiling, and authority unchanged is
+recorded in normal change history and does not require this amendment.
+
 ## Decision
 
 ## Reason and alternatives
@@ -22,3 +27,8 @@ Record scope, slice, evidence, compatibility, release, recovery, and validation 
 ## Baseline relationship
 
 Identify the reviewed baseline this amendment changes. Do not replace the original record.
+
+If the earlier object was only a working candidate, update and reverify the
+active candidate. Use a separately named immutable successor only when the
+earlier object already served as accepted decision, release, audit, regulatory,
+or other protected evidence.

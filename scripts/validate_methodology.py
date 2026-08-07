@@ -14,6 +14,7 @@ from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 METHOD_VERSION = "1.2"
+MAINLINE_METHOD_VERSION = "1.3 candidate"
 SOURCE_VERSION = "1.2.1"
 PUBLIC_TAG = "v1.2.1"
 RELEASE_STATUS = "released"
@@ -61,8 +62,10 @@ REQUIRED_FILES = (
     "docs/STATUS.md",
     "docs/assets/saed-overview.svg",
     "docs/decisions/0003-separate-tagged-and-mainline-inventories.md",
+    "docs/decisions/0004-proportional-work-package-verification.md",
     "docs/evidence/CLAIM_LEDGER.md",
     "docs/evidence/SOURCE_LEDGER.md",
+    "docs/evidence/WORK-PACKAGE-PROPORTIONALITY-PILOT.md",
     "profiles/SAED_ADOPTION_PROFILE.md",
     "profiles/saed-standalone.yaml",
     "release/RELEASE_CHECKLIST.md",
@@ -267,8 +270,10 @@ def validate(root: Path = ROOT) -> list[str]:
     method = root / "DEVELOPMENT_METHODOLOGY.md"
     if method.is_file():
         text = method.read_text(encoding="utf-8")
-        if f"**Version:** {METHOD_VERSION}" not in text:
-            errors.append(f"method does not pin version {METHOD_VERSION}")
+        if f"**Version:** {MAINLINE_METHOD_VERSION}" not in text:
+            errors.append(
+                f"mainline method does not pin version {MAINLINE_METHOD_VERSION}"
+            )
         for identifier in ("INV-*", "REQ-*", "AC-*", "DEC-*", "RISK-*"):
             if f"`{identifier}`" not in text:
                 errors.append(f"method is missing identifier family {identifier}")

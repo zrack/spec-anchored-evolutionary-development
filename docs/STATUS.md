@@ -1,12 +1,13 @@
 # Status
 
-**Method version:** 1.2
+**Published method version:** 1.2
+**Unreleased mainline method:** 1.3 candidate
 **Method maturity:** Working standard
 **Portable profile:** `saed-standalone`
 **Latest tagged source:** `v1.2.1`
 **Release state:** Public release
-**Mainline state:** Unreleased documentation refinement
-**Current gate:** First external adopter walkthrough
+**Mainline state:** Unreleased proportional-verification revision
+**Current gate:** Prospective review in one application and one non-application work package
 
 ## Established for this release
 
@@ -36,6 +37,10 @@
   published distribution. This changes no normative SAED 1.2 rule.
 - The latest tagged source remains `v1.2.1`; consult `CHANGELOG.md` for changes
   on the main branch after that tag.
+- Unreleased mainline defines coherent work-package authority, amendment
+  materiality, mutable pre-decision candidates, and risk-based fresh-review
+  boundaries. The published `v1.2.1` tag and adopting-project pins are
+  unchanged.
 
 ## Evidence still open
 

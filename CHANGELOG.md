@@ -4,6 +4,14 @@ Notable changes to the public methodology are recorded here.
 
 ## [Unreleased]
 
+- Revised normative mainline toward SAED 1.3 candidate: one bounded work
+  package now covers normal reversible local delivery; amendments and new owner
+  gates are reserved for material contract or authority changes; working
+  candidates remain mutable until a coherent decision boundary; and fresh
+  review is routed by risk rather than repeated for every mechanical step.
+- Added sanitized pilot evidence, ADR-0004, proportionality measurements, and
+  explicit gate-multiplication controls. The published `v1.2.1` tag is
+  unchanged.
 - Reworked the public README as an adoption-oriented landing page with direct
   paths to the adoption guide, comparison brief, framework fit, quickstart, and
   normative method.

@@ -54,6 +54,13 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 1 | | | | | | |
 
+## Work-package authority
+
+- Included reversible local actions:
+- Separately authorized consequential actions:
+- Candidate decision boundary:
+- Review mode and risk-based reason:
+
 ## Test and evidence plan
 
 ## Rollout, recovery, and observation
