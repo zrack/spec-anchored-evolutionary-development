@@ -103,7 +103,7 @@ The systems differ materially in age, breadth, audience, and product model. The 
 
 | System | Primary unit | Persistence / change policy | Risk routing | Continuing architecture | Execution system | Operational proof | Outcome proof |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **SAED 1.2** | Risk-routed packet | Core: active amendments, historical after acceptance | Core: `L1`/`L2`/`L3` | Core: architecture loop and fitness functions | Outside | Core semantics; machinery external | Core semantics; measurement external |
+| **SAED 1.3** | Risk-routed packet | Core: material active amendments, historical after acceptance | Core: `L1`/`L2`/`L3` | Core: architecture loop and fitness functions | Outside | Core semantics; machinery external | Core semantics; measurement external |
 | **Spec Kit** | Feature artifact set | Optional team-selected persistence model | Partial: short and full paths | Partial: constitution, plan, extensions | Core | Outside core path | Outside core path |
 | **OpenSpec** | Change folder and delta specs | Core: live edits, archive merge, retained history | Partial consequence-aware review | Optional design artifact | Core | Outside core path | Outside core path |
 | **Kiro Specs** | Requirements, design, and tasks | Core in-place refinement and synchronization | Partial quick vs standard path | Partial design/testing strategy | Core managed experience | Outside specs path | Outside specs path |

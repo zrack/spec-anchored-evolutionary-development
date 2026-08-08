@@ -43,18 +43,18 @@ class MethodologyContractTests(unittest.TestCase):
             (ROOT / "release/mainline-allowlist.json").read_text(encoding="utf-8")
         )
         self.assertEqual(validator.distribution_files(ROOT), allowlist["files"])
-        self.assertEqual("unreleased", allowlist["status"])
+        self.assertEqual("released", allowlist["status"])
 
     def test_publication_manifest_matches_the_tagged_tree_when_available(self) -> None:
         manifest = json.loads(
             (ROOT / "release/publication-manifest.json").read_text(encoding="utf-8")
         )
-        self.assertNotIn("docs/assets/saed-overview.svg", manifest["files"])
-        self.assertNotIn(
+        self.assertIn("docs/assets/saed-overview.svg", manifest["files"])
+        self.assertIn(
             "docs/decisions/0003-separate-tagged-and-mainline-inventories.md",
             manifest["files"],
         )
-        self.assertNotIn("release/mainline-allowlist.json", manifest["files"])
+        self.assertIn("release/mainline-allowlist.json", manifest["files"])
         tagged = validator.tagged_distribution_files(ROOT)
         if tagged is None:
             self.skipTest("tagged Git tree is not available in this checkout")
@@ -109,9 +109,9 @@ class MethodologyContractTests(unittest.TestCase):
         manifest = json.loads(
             (ROOT / "release/publication-manifest.json").read_text(encoding="utf-8")
         )
-        self.assertEqual("1.2", manifest["release"]["method_version"])
-        self.assertEqual("1.2.1", manifest["release"]["source_version"])
-        self.assertEqual("v1.2.1", manifest["release"]["tag"])
+        self.assertEqual("1.3", manifest["release"]["method_version"])
+        self.assertEqual("1.3.0", manifest["release"]["source_version"])
+        self.assertEqual("v1.3.0", manifest["release"]["tag"])
         self.assertEqual("released", manifest["release"]["status"])
         self.assertEqual("saed-standalone", manifest["release"]["profile_id"])
 
@@ -122,7 +122,7 @@ class MethodologyContractTests(unittest.TestCase):
             encoding="utf-8"
         )
         for text in (status, readme):
-            self.assertIn("v1.2.1", text)
+            self.assertIn("v1.3.0", text)
             self.assertNotIn("release candidate", text.lower())
         self.assertNotIn("- [ ]", checklist)
 

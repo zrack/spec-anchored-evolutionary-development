@@ -8,7 +8,7 @@ Create or copy an adoption profile and record:
 
 ```yaml
 method: saed
-method_version: "1.2"
+method_version: "1.3"
 profile: saed-standalone
 adoption_context: independent
 status_owner: "path or system that owns packet state"

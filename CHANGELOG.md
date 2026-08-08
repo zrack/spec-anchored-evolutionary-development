@@ -4,27 +4,28 @@ Notable changes to the public methodology are recorded here.
 
 ## [Unreleased]
 
-- Revised normative mainline toward SAED 1.3 candidate: one bounded work
+## [1.3.0] - 2026-08-07
+
+- Revised the normative method: one bounded work
   package now covers normal reversible local delivery; amendments and new owner
   gates are reserved for material contract or authority changes; working
   candidates remain mutable until a coherent decision boundary; and fresh
   review is routed by risk rather than repeated for every mechanical step.
 - Added sanitized pilot evidence, ADR-0004, proportionality measurements, and
-  explicit gate-multiplication controls. The published `v1.2.1` tag is
-  unchanged.
+  explicit gate-multiplication controls.
 - Reworked the public README as an adoption-oriented landing page with direct
   paths to the adoption guide, comparison brief, framework fit, quickstart, and
   normative method.
 - Added an editable SVG operating map that shows the minimum loop, the SAED
   control seam, and the boundaries with upstream and companion practices.
-- Separated the immutable `v1.2.1` publication manifest from the exact
-  unreleased-mainline allowlist and added a tagged-tree regression check when
-  Git tag metadata is available.
+- Advanced the publication manifest and exact mainline allowlist to the
+  `v1.3.0` release inventory while preserving the immutable `v1.2.1` history.
 - Added a concise decision guide explaining when SAED fills a gap, when it
   should compose with an existing practice, and when another named layer would
   only duplicate authority.
 - Distinguished method maturity (`Working standard`) from distribution state
-  (`Public release`) without changing the SAED 1.2 method semantics.
+  (`Public release`) and published the proportional-delivery semantics as SAED
+  1.3.
 
 ## [1.2.1] - 2026-08-02
 

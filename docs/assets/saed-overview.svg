@@ -96,7 +96,7 @@
     </text>
 
     <text x="1000" y="281" class="step-number" fill="#9B6A0A">06</text>
-    <text x="1000" y="315" class="font" font-size="20" font-weight="750" fill="#6D4C08">Evidence gates</text>
+    <text x="1000" y="315" class="font" font-size="20" font-weight="750" fill="#6D4C08">Risk-matched proof</text>
     <text x="1000" y="344" class="step-copy" fill="#735C29">
       <tspan x="1000" dy="0">Verify change</tspan>
       <tspan x="1000" dy="21">Observe release</tspan>
@@ -154,5 +154,5 @@
   <line x1="1004" y1="684" x2="1051" y2="684" stroke="#5D788A" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
 
   <rect x="55" y="828" width="1330" height="45" rx="22" fill="#DCEBE9"/>
-  <text x="720" y="857" text-anchor="middle" class="font footer" fill="#245F64">Map existing controls. Add SAED only where handoffs leave intent, architecture, decisions, or evidence ambiguous.</text>
+  <text x="720" y="857" text-anchor="middle" class="font footer" fill="#245F64">One coherent work package for reversible delivery · separate authority only when consequence changes.</text>
 </svg>

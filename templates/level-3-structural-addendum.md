@@ -3,7 +3,7 @@
 Use this addendum with the L2 feature brief.
 
 **Packet ID:** `EXAMPLE-STRUCT-001`
-**Method / profile:** `SAED 1.2` / `saed-standalone`
+**Method / profile:** `SAED 1.3` / `saed-standalone`
 **Adoption context:** `independent`
 **Change rigor:** `L3`
 **Owner / decision authority:** Project Maintainer

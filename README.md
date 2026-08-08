@@ -81,7 +81,7 @@ SAED does not replace product discovery, task execution, programming technique, 
 
 ## Standalone and integrated adoption
 
-The canonical public profile is [`saed-standalone`](profiles/saed-standalone.yaml), pinned to method version `1.2`.
+The canonical public profile is [`saed-standalone`](profiles/saed-standalone.yaml), pinned to method version `1.3`.
 
 - **Standalone:** use repository issues or Markdown for packets, the existing test system for verification, and release notes or an operations log for observation.
 - **Integrated:** map an upstream intake system, project bootstrapper, spec-to-code tool, CI/CD platform, runtime observability, or portfolio registry through the [generic interfaces](docs/INTEGRATION_INTERFACES.md).
@@ -92,7 +92,7 @@ Integration is optional. External tools must not become hidden prerequisites or 
 
 | Path | Purpose |
 | --- | --- |
-| [`DEVELOPMENT_METHODOLOGY.md`](DEVELOPMENT_METHODOLOGY.md) | Normative SAED 1.2 working standard |
+| [`DEVELOPMENT_METHODOLOGY.md`](DEVELOPMENT_METHODOLOGY.md) | Normative SAED 1.3 working standard |
 | [`docs/QUICKSTART.md`](docs/QUICKSTART.md) | Smallest useful adoption loop |
 | [`docs/ADOPTION_GUIDE.md`](docs/ADOPTION_GUIDE.md) | Independent, team, and governed adoption |
 | [`docs/COMPARISON_BRIEF.md`](docs/COMPARISON_BRIEF.md) | Near-neighbor comparison, tradeoffs, and evidence gaps |
@@ -108,7 +108,7 @@ Integration is optional. External tools must not become hidden prerequisites or 
 
 - **Method maturity:** Working standard. The rules are usable and versioned, but comparative field effectiveness remains unproved.
 - **Distribution state:** Public release under Apache-2.0.
-- **Latest tagged source:** [`v1.2.1`](https://github.com/zrack/spec-anchored-evolutionary-development/tree/v1.2.1). Main may contain the unreleased documentation refinements recorded in the [changelog](CHANGELOG.md).
+- **Latest tagged source:** [`v1.3.0`](https://github.com/zrack/spec-anchored-evolutionary-development/tree/v1.3.0).
 
 “Working standard” describes the method's maturity; “public release” describes whether a reusable distribution has been published. Neither label proves external adoption or better outcomes. Local validation establishes distribution consistency, while exact hosted refs and workflow runs remain external facts that must be checked directly.
 

@@ -39,7 +39,7 @@ An upstream process may hand off:
   "decided_at": "2026-08-02T00:00:00Z",
   "evidence_refs": ["https://example.invalid/evidence/17"],
   "constraints": ["No external release without separate authorization"],
-  "method": {"name": "saed", "version": "1.2", "profile": "saed-standalone"}
+  "method": {"name": "saed", "version": "1.3", "profile": "saed-standalone"}
 }
 ```
 
@@ -94,7 +94,7 @@ After closeout, a project may export a compact immutable reference:
   "schema": "saed.outcome-reference/1",
   "project_id": "example-project",
   "packet_id": "EXAMPLE-FEAT-004",
-  "method_version": "1.2",
+  "method_version": "1.3",
   "technical_state": "shipped",
   "validation_state": "open",
   "release_ref": "release://v2.4.0",

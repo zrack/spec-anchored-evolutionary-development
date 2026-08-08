@@ -2,8 +2,8 @@
 
 ## A bounded, evidence-gated method for evolving software safely
 
-**Version:** 1.3 candidate
-**Status:** Unreleased working standard
+**Version:** 1.3
+**Status:** Published working standard
 **Profile:** `saed-standalone`
 **Formalized:** 2026-08-02
 **Portability:** Tool-, language-, team-size-, and domain-independent
@@ -123,7 +123,7 @@ Every packet records both values:
 
 ```yaml
 method: saed
-method_version: "1.2"
+method_version: "1.3"
 profile: saed-standalone
 adoption_context: independent
 change_rigor: L2
@@ -704,7 +704,7 @@ Changes to SAED follow SAED:
 
 | Version | Date | Change |
 | --- | --- | --- |
-| 1.3 candidate | 2026-08-07 | Made work-package authority cover normal reversible local delivery, defined amendment materiality and candidate mutability, placed fresh review at coherent risk-based decision boundaries, and added controls against gate multiplication. Unreleased. |
+| 1.3 | 2026-08-07 | Made work-package authority cover normal reversible local delivery, defined amendment materiality and candidate mutability, placed fresh review at coherent risk-based decision boundaries, and added controls against gate multiplication. |
 | 1.2 | 2026-08-02 | Made standalone adoption the canonical public boundary; separated change rigor from independent/team/governed adoption context; defined the minimum standalone loop and generic optional interfaces. |
 | 1.1 | 2026-08-02 | Added the project-entry boundary, release observation, status transitions, versioned adoption profiles, and public-example sanitation. |
 | 1.0 | 2026-08-02 | Formalized three rigor levels, architecture-impact controls, traceability, evidence classes, lifecycle states, and reusable packets. |

@@ -1,7 +1,7 @@
 # L2 feature brief
 
 **Packet ID:** `EXAMPLE-FEAT-001`
-**Method / profile:** `SAED 1.2` / `saed-standalone`
+**Method / profile:** `SAED 1.3` / `saed-standalone`
 **Adoption context:** `independent`
 **Change rigor:** `L2`
 **Status:** Proposed

@@ -53,7 +53,7 @@ policy has been established.
 ## Release effect
 
 The rights decision is complete in this source tree and applies to public
-release `v1.2.1`. Licensing remains separate from repository visibility,
+release `v1.3.0`. Licensing remains separate from repository visibility,
 hosted checks, adoption, and effectiveness. Hosted refs and workflow results
 require direct observation; the immutable source does not self-authenticate
 those mutable facts.

@@ -13,12 +13,12 @@ from typing import Iterable
 
 
 ROOT = Path(__file__).resolve().parents[1]
-METHOD_VERSION = "1.2"
-MAINLINE_METHOD_VERSION = "1.3 candidate"
-SOURCE_VERSION = "1.2.1"
-PUBLIC_TAG = "v1.2.1"
+METHOD_VERSION = "1.3"
+MAINLINE_METHOD_VERSION = "1.3"
+SOURCE_VERSION = "1.3.0"
+PUBLIC_TAG = "v1.3.0"
 RELEASE_STATUS = "released"
-MAINLINE_STATUS = "unreleased"
+MAINLINE_STATUS = "released"
 PROFILE_ID = "saed-standalone"
 LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 EXPECTED_RIGHTS = {
@@ -365,7 +365,7 @@ def validate(root: Path = ROOT) -> list[str]:
                 if base_release.get("tag") != PUBLIC_TAG:
                     errors.append("mainline allowlist base tag mismatch")
             if mainline.get("status") != MAINLINE_STATUS:
-                errors.append("mainline allowlist must record unreleased status")
+                errors.append("mainline allowlist status mismatch")
             listed = mainline.get("files")
             if not isinstance(listed, list) or not all(isinstance(item, str) for item in listed):
                 errors.append("mainline allowlist files must be a string array")

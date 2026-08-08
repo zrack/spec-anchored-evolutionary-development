@@ -1,6 +1,6 @@
 # AI provenance
 
-AI assistance supported source inspection, comparative synthesis, documentation drafting, the editable public overview graphic, and dependency-free validation code. This applies to the 1.2 public package and the later documentation refinement.
+AI assistance supported source inspection, comparative synthesis, documentation drafting, the editable public overview graphic, dependency-free validation code, and the ChangeProof-derived proportionality revision. This applies to the 1.2 public packages and the 1.3 release.
 
 ## Authority boundary
 
