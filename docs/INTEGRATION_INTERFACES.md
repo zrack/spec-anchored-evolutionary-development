@@ -39,7 +39,8 @@ An upstream process may hand off:
   "decided_at": "2026-08-02T00:00:00Z",
   "evidence_refs": ["https://example.invalid/evidence/17"],
   "constraints": ["No external release without separate authorization"],
-  "method": {"name": "saed", "version": "1.3", "profile": "saed-standalone"}
+  "method": {"name": "saed", "version": "1.4", "profile": "saed-standalone"},
+  "delivery_posture": "alpha"
 }
 ```
 
@@ -64,6 +65,38 @@ Minimum return:
   "claim": "implementation-verification-pending"
 }
 ```
+
+### Parallel execution result
+
+The `saed.execution-result/1` object remains valid for a single slice. An
+execution system that fans out parallel work uses `saed.execution-result/2` and
+returns one typed receipt per lane:
+
+```json
+{
+  "schema": "saed.execution-result/2",
+  "packet_id": "EXAMPLE-ALPHA-004",
+  "lane_id": "LANE-02",
+  "objective": "Implement the bounded export domain function",
+  "base_revision": "immutable revision",
+  "dependencies": ["LANE-01"],
+  "owned_paths": ["project-relative/path"],
+  "permission": "isolated-write",
+  "source_revision": "immutable result revision",
+  "acceptance": [{"id": "AC-01", "result": "passed", "evidence_ref": "ci://run/123"}],
+  "discoveries": [],
+  "requested_amendments": [],
+  "residual_risk": ["Integrated behavior has not been verified"],
+  "continuation": "Return receipt to the named integrator",
+  "claim": "lane-verified-integration-pending"
+}
+```
+
+The adapter rejects or marks stale a modifying receipt whose base revision,
+shared assumption, dependency, or owned-path boundary no longer matches the
+parent packet. Lane success never advances authoritative packet status by
+itself. One named integrator reconciles receipts and supplies combined evidence
+for the integrated candidate.
 
 ## Interface C: release and operation
 
@@ -94,7 +127,7 @@ After closeout, a project may export a compact immutable reference:
   "schema": "saed.outcome-reference/1",
   "project_id": "example-project",
   "packet_id": "EXAMPLE-FEAT-004",
-  "method_version": "1.3",
+  "method_version": "1.4",
   "technical_state": "shipped",
   "validation_state": "open",
   "release_ref": "release://v2.4.0",
@@ -112,6 +145,8 @@ The receiver owns its registry lifecycle. It may link this reference but must no
 - Stale references remain visible and do not silently fall back to cached claims.
 - Partial handoffs record the missing field and a continuation condition.
 - Retries are idempotent by project ID, packet ID, schema version, and immutable revision.
+- Parallel lane retries are additionally idempotent by lane ID and base revision.
+- Conflicting modifying lanes stop at integration; they never resolve canonical truth by last writer wins.
 - An unavailable integration reverts to the repository-native SAED loop; it does not block unrelated local work unless required evidence or authority is genuinely external.
 
 ## Adapter ownership

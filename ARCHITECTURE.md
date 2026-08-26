@@ -28,7 +28,7 @@ flowchart TB
 
 | Domain | Authority | Boundary |
 | --- | --- | --- |
-| Portable method | `DEVELOPMENT_METHODOLOGY.md` | Project-specific controls stay in adopting repositories |
+| Portable method | `DEVELOPMENT_METHODOLOGY.md` | Project-specific controls and execution machinery stay in adopting repositories |
 | Public orientation | `README.md` and `docs/` | Explanatory text cannot override the normative method |
 | Portable base profile | `profiles/saed-standalone.yaml` | A project copies or derives a local profile and then owns it |
 | Packet formats | `templates/` | Filled packets become adopter-owned records |
@@ -61,6 +61,7 @@ An adopter can extend SAED through:
 - mapped existing artifacts rather than renamed duplicates;
 - project-specific fitness functions;
 - adapters for upstream intake, execution, CI/CD, operations, validation, or registry systems;
+- execution adapters that materialize bounded lanes, typed receipts, and integration without taking packet authority;
 - specialist standard mappings.
 
 Extensions must preserve standalone operability, version pins, explicit authority, visible amendments, and the proof ceiling.
@@ -68,7 +69,9 @@ Extensions must preserve standalone operability, version pins, explicit authorit
 ## Invariants
 
 - One canonical owner exists for each truth.
-- Change rigor and adoption context remain independent.
+- Change rigor, adoption context, and delivery posture remain independent.
+- Parallel lanes inherit one parent authority and prove only their bounded result;
+  one integrator owns convergence and combined-candidate evidence.
 - Active packets change materially only through visible amendments.
 - Accepted packets are historical.
 - Current architecture reflects verified implementation.

@@ -1,7 +1,7 @@
 # ADR-0004 — Verify coherent work packages proportionally
 
 **Decision ID:** `ADR-0004`
-**Status:** Accepted for unreleased mainline
+**Status:** Accepted in `v1.3.0`
 **Date:** 2026-08-07
 **Decision authority:** Methodology Maintainer
 **Related evidence:** `docs/evidence/WORK-PACKAGE-PROPORTIONALITY-PILOT.md`

@@ -5,13 +5,15 @@ SAED adoption is a mapping exercise, not a repository makeover. Preserve existin
 ## The adoption sequence
 
 1. Establish the project-entry boundary and accountable owner.
-2. Pin SAED `1.2` and a local adoption profile derived from `saed-standalone`.
-3. Declare canonical domain truths, packet status authority, and external-action gates.
-4. Map existing artifacts to SAED roles.
-5. Pilot one real `L2` change.
-6. Exercise `L3` only on a real structural or high-risk change.
-7. Add consistency automation after the mapping is trusted.
-8. Review what improved decisions and what created ceremony.
+2. For the alpha-light pilot, pin the unreleased SAED `1.4` candidate and a
+   local profile derived from `saed-standalone`; otherwise use tagged `v1.3.0`.
+3. Declare the adoption context and current delivery posture.
+4. Declare canonical domain truths, packet status authority, and external-action gates.
+5. Map existing artifacts to SAED roles.
+6. Pilot one real `L2` change; use the alpha-light projection when its boundary is true.
+7. Exercise `L3` only on a real structural or high-risk change.
+8. Add consistency automation after the mapping is trusted.
+9. Review what improved decisions and what created ceremony.
 
 ## Choose the adoption context
 
@@ -57,6 +59,35 @@ Recommended shape:
 
 The failure mode is turning every change into the heaviest organizational gate. Governance strengthens relevant changes; it does not erase risk-proportional routing.
 
+## Choose the delivery posture
+
+Delivery posture describes the claim being pursued now. It does not describe
+team size and never grants an exception from consequence-based routing.
+
+| Posture | Use | Keep now | Defer until applicable |
+| --- | --- | --- | --- |
+| `exploration` | Disposable learning | Owner, hypothesis, boundary, timebox, learning signal | Durable design, release, compatibility, and outcome claims |
+| `alpha` | Controlled first usable slice | Compact packet, critical invariant, focused checks, reset path, known gaps | Production operations and broad outcome evidence |
+| `beta` | Representative use | Fuller L2 evidence, compatibility, usability, and operational readiness as relevant | Untriggered specialist or production controls |
+| `operational` | Supported release | All applicable release, recovery, observation, and outcome controls | Nothing required solely for ceremony |
+
+An alpha-light `L2` uses package acceptance and one integrated alpha checkpoint.
+If real credentials, sensitive or live data, money, destructive migration,
+public release, or another consequential boundary appears, reroute immediately.
+
+## Configure parallel delivery only when useful
+
+One accountable packet owner may coordinate several workers or agents. Give
+each child lane a parent ID, objective, base revision, dependencies, owned paths
+or read-only scope, permission, acceptance check, and stop condition. Concurrent
+writers use isolated workspaces and non-overlapping paths. One named integrator
+reconciles receipts and verifies the combined candidate.
+
+Do not activate every installed specialist. Start with the smallest sufficient
+set, fan out independent work, and add a reviewer or domain authority when the
+risk justifies it. Lane completion is evidence, not merge, deployment,
+publication, or risk-acceptance authority.
+
 ## Map existing artifacts
 
 | Existing artifact | Likely SAED role | Mapping question |
@@ -100,6 +131,8 @@ After a pilot, measure both benefit and cost:
   and useful verification; and
 - whether legacy checks rejected an authorized state because the adoption
   contract was not reconciled with the delivery decision.
+- parallel elapsed time, ownership conflicts, stale or discarded results,
+  integration rework, and whether the combined candidate was independently verified.
 
 A zero-delta result is legitimate: if existing practice already supplies the same discipline, keep it and document the mapping instead of adding files.
 

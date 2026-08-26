@@ -1,9 +1,10 @@
 # L1 bounded change note
 
 **Change ID:** `EXAMPLE-CHG-001`
-**Method / profile:** `SAED 1.3` / `saed-standalone`
+**Method / profile:** `SAED 1.4` / `saed-standalone`
 **Adoption context:** `independent`
 **Change rigor:** `L1`
+**Delivery posture:** `operational`
 **Owner:** Project Maintainer
 **Status:** Proposed
 **Created:** YYYY-MM-DD

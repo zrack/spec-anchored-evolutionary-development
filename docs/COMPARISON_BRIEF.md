@@ -1,7 +1,7 @@
 # Where SAED fits: from spec-driven coding to evidence-governed evolution
 
 **Brief ID:** `SAED-CMP-001`
-**Method:** Spec-Anchored Evolutionary Development 1.2
+**Method:** Spec-Anchored Evolutionary Development 1.4 mainline candidate
 **Research window:** 2026-08-02 / 2026-08-03 UTC
 **Status:** Primary-source positioning brief; no comparative performance claim
 **Revalidation:** Major neighboring-method release, material SAED rule change, or 12 months
@@ -20,7 +20,8 @@ The individual ingredients are established. The distinguishable synthesis is:
 4. A change loop coupled to a continuing whole-system architecture loop.
 5. Explicit evidence classes and a ceiling on completion claims.
 6. Tool-independent adoption with optional interfaces and separate external authorities.
-7. Independent classification of change rigor and adoption context.
+7. Independent classification of change rigor, adoption context, and delivery posture.
+8. Bounded parallel-lane and convergence semantics while scheduling machinery remains external.
 
 SAED covers more of the change lifecycle than a spec-to-code workflow and less than an end-to-end engineering operating system. Its narrow execution scope is also its main limitation.
 
@@ -103,7 +104,7 @@ The systems differ materially in age, breadth, audience, and product model. The 
 
 | System | Primary unit | Persistence / change policy | Risk routing | Continuing architecture | Execution system | Operational proof | Outcome proof |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| **SAED 1.3** | Risk-routed packet | Core: material active amendments, historical after acceptance | Core: `L1`/`L2`/`L3` | Core: architecture loop and fitness functions | Outside | Core semantics; machinery external | Core semantics; measurement external |
+| **SAED 1.4 candidate** | Risk-routed packet | Core: material active amendments, historical after acceptance | Core: `L1`/`L2`/`L3` plus delivery posture | Core: architecture loop and fitness functions | Partial: lane and convergence semantics; machinery external | Core semantics; machinery external | Core semantics; measurement external |
 | **Spec Kit** | Feature artifact set | Optional team-selected persistence model | Partial: short and full paths | Partial: constitution, plan, extensions | Core | Outside core path | Outside core path |
 | **OpenSpec** | Change folder and delta specs | Core: live edits, archive merge, retained history | Partial consequence-aware review | Optional design artifact | Core | Outside core path | Outside core path |
 | **Kiro Specs** | Requirements, design, and tasks | Core in-place refinement and synchronization | Partial quick vs standard path | Partial design/testing strategy | Core managed experience | Outside specs path | Outside specs path |

@@ -25,6 +25,12 @@
 
 ## Architecture and documentation reconciliation
 
+## Parallel delivery reconciliation
+
+Record lane receipts, integration order, stale or discarded results, ownership
+conflicts, and the evidence for the combined candidate. Use `not applicable`
+when delivery was sequential.
+
 ## Process proportionality
 
 Record approval turns, material amendments, time to first working behavior,

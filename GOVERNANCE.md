@@ -6,6 +6,10 @@ The **Methodology Maintainer** is the initial decision owner for normative metho
 
 Contributors may research, draft, implement, test, and review within the repository. Completing local checks does not grant authority to merge, publish, change the selected license, accept legal risk, or represent the project externally.
 
+Parallel contributors or agents inherit the accepted parent work package. A
+lane receipt establishes only its bounded result; one named integrator reconciles
+the candidate, and no lane completion grants decision or external-action authority.
+
 ## Change classes
 
 - Editorial clarification follows a reviewed `L1` note.

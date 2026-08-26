@@ -4,6 +4,17 @@ Notable changes to the public methodology are recorded here.
 
 ## [Unreleased]
 
+- Added a third independent classification dimension for `exploration`,
+  `alpha`, `beta`, and `operational` delivery posture.
+- Added a compact alpha-light `L2` projection with two routine checkpoints and
+  consequence-qualified greenfield infrastructure and schema routing.
+- Added a tool-neutral parent-packet, bounded-lane, typed-receipt, integrator,
+  stale-result, and integrated-verification contract for parallel delivery.
+- Added the alpha-light packet template, parallel execution-result interface,
+  ADR-0005, tests, adoption guidance, and updated operating graphic.
+- Preserved the immutable `v1.3.0` release while marking mainline as an
+  unreleased 1.4 candidate pending prospective pilots.
+
 ## [1.3.0] - 2026-08-07
 
 - Revised the normative method: one bounded work

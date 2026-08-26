@@ -1,6 +1,6 @@
 # SAED quickstart
 
-This quickstart installs the minimum standalone method in an existing project. It does not require a new toolchain.
+This quickstart installs the minimum standalone method in an existing project. It does not require a new toolchain. The mainline instructions target the unreleased 1.4 candidate; adopters requiring an immutable release should use the `v1.3.0` tag until 1.4 is separately released.
 
 ## 1. Pin the method
 
@@ -8,13 +8,16 @@ Create or copy an adoption profile and record:
 
 ```yaml
 method: saed
-method_version: "1.3"
+method_version: "1.4"
 profile: saed-standalone
 adoption_context: independent
+delivery_posture: alpha
 status_owner: "path or system that owns packet state"
 ```
 
-Choose `independent`, `team`, or `governed` for the adoption context. This does not choose the rigor of any change.
+Choose `independent`, `team`, or `governed` for the adoption context and
+`exploration`, `alpha`, `beta`, or `operational` for the delivery posture. Neither
+choice lowers the rigor required by a consequential change.
 
 ## 2. Route one real change
 
@@ -31,6 +34,7 @@ If new risk appears, escalate immediately.
 Copy the matching template:
 
 - [`templates/level-1-change-note.md`](../templates/level-1-change-note.md)
+- [`templates/alpha-light-feature-brief.md`](../templates/alpha-light-feature-brief.md), a compact `L2` projection for a controlled first usable slice
 - [`templates/level-2-feature-brief.md`](../templates/level-2-feature-brief.md)
 - [`templates/level-3-structural-addendum.md`](../templates/level-3-structural-addendum.md), used with the L2 brief
 
@@ -47,6 +51,8 @@ For a first `L2` pilot, answer at least:
 9. Which local build, test, repair, documentation, and ordinary commit actions
    are covered by this work package, and which consequential actions remain
    separate human gates?
+10. Can any work run in bounded parallel lanes, who owns each path, and who
+    integrates and verifies the combined candidate?
 
 ## 4. Baseline before meaningful implementation
 
@@ -64,6 +70,10 @@ Implement only the authorized slice. Gather the smallest evidence capable of fal
 Keep the working candidate mutable until the coherent slice is ready for its
 decision review. Use fresh context when risk or builder assumptions justify it,
 not as a mandatory review of every intermediate artifact.
+
+For an alpha-light packet, package acceptance and the integrated alpha
+checkpoint are the two routine decisions. Child lanes inherit the parent packet;
+they return typed evidence and do not create their own approval chain.
 
 Keep these claims separate:
 

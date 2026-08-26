@@ -18,6 +18,7 @@
 
 - [Standalone profile](../profiles/saed-standalone.yaml)
 - [Adoption profile template](../profiles/SAED_ADOPTION_PROFILE.md)
+- [Alpha-light L2 template](../templates/alpha-light-feature-brief.md)
 - [Packet templates](../templates/)
 - [Governance](../GOVERNANCE.md)
 - [Contributing](../CONTRIBUTING.md)
@@ -34,3 +35,4 @@
 - [Current mainline allowlist](../release/mainline-allowlist.json)
 - [Tagged publication manifest](../release/publication-manifest.json)
 - [Release-inventory decision](decisions/0003-separate-tagged-and-mainline-inventories.md)
+- [Alpha-light and parallel-delivery decision](decisions/0005-alpha-light-parallel-delivery.md)

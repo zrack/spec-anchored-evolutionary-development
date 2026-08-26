@@ -1,9 +1,10 @@
 # L2 feature brief
 
 **Packet ID:** `EXAMPLE-FEAT-001`
-**Method / profile:** `SAED 1.3` / `saed-standalone`
+**Method / profile:** `SAED 1.4` / `saed-standalone`
 **Adoption context:** `independent`
 **Change rigor:** `L2`
+**Delivery posture:** `beta`
 **Status:** Proposed
 **Owner / decision authority:** Project Maintainer
 **Created:** YYYY-MM-DD
@@ -60,6 +61,20 @@
 - Separately authorized consequential actions:
 - Candidate decision boundary:
 - Review mode and risk-based reason:
+
+## Parallel lanes and integration
+
+Use only when work executes concurrently. Child lanes inherit this packet; they
+do not become separate decision authorities.
+
+| Lane | Objective | Base revision | Dependencies | Owned paths or read-only scope | Permission | Acceptance | Stop or escalate |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| `LANE-01` | | | None | | `read-only` or `isolated-write` | | |
+
+- Integrator:
+- Merge or reduction order:
+- Stale-result rule:
+- Integrated verification:
 
 ## Test and evidence plan
 

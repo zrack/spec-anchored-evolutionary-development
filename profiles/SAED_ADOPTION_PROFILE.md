@@ -2,10 +2,11 @@
 
 **Project:** Neutral Example Project
 **Stable project identity:** `example-project`
-**Method version:** `1.2`
+**Method version:** `1.4`
 **Base profile:** `saed-standalone`
 **Local profile version:** `1`
 **Adoption context:** `independent`
+**Default delivery posture:** `alpha`
 **Adoption owner:** Project Maintainer
 **Adopted:** YYYY-MM-DD
 **Status owner:** Project-relative path or named system
@@ -52,6 +53,18 @@ These references preserve lineage. They do not import external scores, lifecycle
 ### L3 hard triggers
 
 - Project-specific authority, security, privacy, financial, schema, infrastructure, recovery, or high-consequence triggers.
+
+## Delivery postures and proof ceilings
+
+| Posture | Allowed environment and audience | Required evidence now | Deferred or prohibited claim | Promotion condition |
+| --- | --- | --- | --- | --- |
+| `exploration` | | | | |
+| `alpha` | | | | |
+| `beta` | | | | |
+| `operational` | | | | |
+
+Posture does not hide an `L3` trigger. Record `not applicable` with a reason for
+evidence outside the current claim instead of treating it as passed.
 
 ## Artifact ownership
 
@@ -103,6 +116,20 @@ Describe required local, integration, browser, migration, accessibility, securit
 | Spending or credentials | | |
 | Destructive operation | | |
 | Rights and publication | | |
+
+## Parallel delivery policy
+
+- Maximum concurrent lanes:
+- Read-only sharing rule:
+- Isolated-write and non-overlapping owned-path rule:
+- Base-revision and dependency rule:
+- Stale-result and cancellation rule:
+- Integrator:
+- Integrated verification authority:
+- Lane receipt location or system:
+
+Lane completion supplies evidence only. It does not grant merge, deployment,
+publication, spending, contact, destructive-operation, or risk-acceptance authority.
 
 ## Optional integrations
 

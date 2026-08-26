@@ -3,9 +3,10 @@
 Use this addendum with the L2 feature brief.
 
 **Packet ID:** `EXAMPLE-STRUCT-001`
-**Method / profile:** `SAED 1.3` / `saed-standalone`
+**Method / profile:** `SAED 1.4` / `saed-standalone`
 **Adoption context:** `independent`
 **Change rigor:** `L3`
+**Delivery posture:** `operational`
 **Owner / decision authority:** Project Maintainer
 **Status:** Clarifying
 **Related L2 brief:** Project-relative reference

@@ -4,7 +4,7 @@ profile_version: 1
 method:
   name: Spec-Anchored Evolutionary Development
   short_name: SAED
-  version: "1.3"
+  version: "1.4"
   canonical_document: DEVELOPMENT_METHODOLOGY.md
 adoption_contexts:
   - independent
@@ -14,14 +14,23 @@ change_rigor:
   - L1
   - L2
   - L3
+delivery_postures:
+  - exploration
+  - alpha
+  - beta
+  - operational
 defaults:
   adoption_context: independent
+  delivery_posture_required: true
   status_owner_required: true
   material_amendments_required: true
   accepted_packets_historical: true
   proof_ceiling_required: true
   external_action_authority_separate: true
   integrations_required: false
+  alpha_light_is_L2_projection: true
+  alpha_light_may_hide_L3_trigger: false
+  lane_completion_grants_decision_authority: false
 required_artifact_roles:
   - adoption-profile
   - active-packet
@@ -35,9 +44,9 @@ hard_routing_triggers:
     - authority-or-security-boundary
     - privacy-or-public-data-exposure
     - financial-legal-compliance-or-audit-truth
-    - canonical-data-or-schema-migration
+    - existing-or-preservation-obligated-data-migration
     - consequential-external-contract
-    - infrastructure-storage-or-release-mechanism
+    - consequential-shared-live-infrastructure-storage-or-release-mechanism
     - irreversible-or-high-blast-radius-operation
 extension_rules:
   may_strengthen: true
@@ -45,3 +54,10 @@ extension_rules:
   may_weaken_proof_ceiling: false
   may_merge_external_state_authorities: false
   standalone_path_required: true
+parallel_delivery:
+  parent_packet_required: true
+  bounded_lane_identity_required: true
+  pinned_input_required: true
+  non_overlapping_write_ownership_required: true
+  integrator_required: true
+  integrated_verification_required: true

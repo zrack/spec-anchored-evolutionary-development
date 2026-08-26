@@ -14,11 +14,11 @@ from typing import Iterable
 
 ROOT = Path(__file__).resolve().parents[1]
 METHOD_VERSION = "1.3"
-MAINLINE_METHOD_VERSION = "1.3"
+MAINLINE_METHOD_VERSION = "1.4"
 SOURCE_VERSION = "1.3.0"
 PUBLIC_TAG = "v1.3.0"
 RELEASE_STATUS = "released"
-MAINLINE_STATUS = "released"
+MAINLINE_STATUS = "unreleased"
 PROFILE_ID = "saed-standalone"
 LICENSE_SHA256 = "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
 EXPECTED_RIGHTS = {
@@ -63,6 +63,7 @@ REQUIRED_FILES = (
     "docs/assets/saed-overview.svg",
     "docs/decisions/0003-separate-tagged-and-mainline-inventories.md",
     "docs/decisions/0004-proportional-work-package-verification.md",
+    "docs/decisions/0005-alpha-light-parallel-delivery.md",
     "docs/evidence/CLAIM_LEDGER.md",
     "docs/evidence/SOURCE_LEDGER.md",
     "docs/evidence/WORK-PACKAGE-PROPORTIONALITY-PILOT.md",
@@ -72,6 +73,7 @@ REQUIRED_FILES = (
     "release/mainline-allowlist.json",
     "release/publication-manifest.json",
     "templates/amendment.md",
+    "templates/alpha-light-feature-brief.md",
     "templates/closeout.md",
     "templates/level-1-change-note.md",
     "templates/level-2-feature-brief.md",
@@ -81,11 +83,14 @@ REQUIRED_FILES = (
 REQUIRED_SECTIONS = {
     "DEVELOPMENT_METHODOLOGY.md": (
         "## The minimum standalone loop",
-        "## Two independent classification axes",
+        "## Three independent classification dimensions",
         "### Axis A: change rigor",
         "### Axis B: adoption context",
+        "### Dimension C: delivery posture",
         "## The two-loop operating model",
         "## Three levels of change rigor",
+        "## Delivery postures and the alpha-light projection",
+        "### Alpha-light L2",
         "### L1: bounded change",
         "### L2: feature",
         "### L3: structural / high-risk change",
@@ -93,6 +98,7 @@ REQUIRED_SECTIONS = {
         "### 10. Release and observe",
         "## Evidence model and proof ceiling",
         "## Status model",
+        "## Parallel delivery and convergence",
         "## Adoption contexts",
         "## Adoption profile",
         "## Optional integration interfaces",
@@ -101,7 +107,9 @@ REQUIRED_SECTIONS = {
     ),
     "README.md": (
         "## The minimum standalone loop",
-        "## Two independent axes",
+        "## Three independent dimensions",
+        "## Reach alpha without importing production ceremony",
+        "## Support parallel workers and agents",
         "## Standalone and integrated adoption",
         "## Status and release boundary",
     ),
@@ -110,10 +118,13 @@ REQUIRED_SECTIONS = {
         "### Independent",
         "### Team",
         "### Governed",
+        "## Choose the delivery posture",
+        "## Configure parallel delivery only when useful",
     ),
     "docs/INTEGRATION_INTERFACES.md": (
         "## Interface principles",
         "## Authority map",
+        "### Parallel execution result",
         "## Compatibility and failure behavior",
         "## Adapter ownership",
     ),
@@ -277,7 +288,18 @@ def validate(root: Path = ROOT) -> list[str]:
         for identifier in ("INV-*", "REQ-*", "AC-*", "DEC-*", "RISK-*"):
             if f"`{identifier}`" not in text:
                 errors.append(f"method is missing identifier family {identifier}")
-        for value in ("`independent`", "`team`", "`governed`", "`L1`", "`L2`", "`L3`"):
+        for value in (
+            "`independent`",
+            "`team`",
+            "`governed`",
+            "`L1`",
+            "`L2`",
+            "`L3`",
+            "`exploration`",
+            "`alpha`",
+            "`beta`",
+            "`operational`",
+        ):
             if value not in text:
                 errors.append(f"method is missing classification value {value}")
 
@@ -286,19 +308,38 @@ def validate(root: Path = ROOT) -> list[str]:
         text = profile.read_text(encoding="utf-8")
         required_profile_lines = (
             f"profile_id: {PROFILE_ID}",
-            f'version: "{METHOD_VERSION}"',
+            f'version: "{MAINLINE_METHOD_VERSION}"',
             "  - independent",
             "  - team",
             "  - governed",
             "  - L1",
             "  - L2",
             "  - L3",
+            "  - exploration",
+            "  - alpha",
+            "  - beta",
+            "  - operational",
+            "  delivery_posture_required: true",
+            "  alpha_light_is_L2_projection: true",
+            "  lane_completion_grants_decision_authority: false",
             "  integrations_required: false",
             "  standalone_path_required: true",
         )
         for line in required_profile_lines:
             if line not in text:
                 errors.append(f"portable profile is missing: {line.strip()}")
+
+    adoption_profile = root / "profiles/SAED_ADOPTION_PROFILE.md"
+    if adoption_profile.is_file():
+        text = adoption_profile.read_text(encoding="utf-8")
+        if f"**Method version:** `{MAINLINE_METHOD_VERSION}`" not in text:
+            errors.append("adoption profile template mainline method version mismatch")
+        for heading in (
+            "## Delivery postures and proof ceilings",
+            "## Parallel delivery policy",
+        ):
+            if heading not in text:
+                errors.append(f"adoption profile template is missing: {heading}")
 
     manifest_path = root / "release/publication-manifest.json"
     manifest: dict[str, object] = {}

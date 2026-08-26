@@ -2,8 +2,8 @@
 
 ## A bounded, evidence-gated method for evolving software safely
 
-**Version:** 1.3
-**Status:** Published working standard
+**Version:** 1.4
+**Status:** Unreleased working candidate
 **Profile:** `saed-standalone`
 **Formalized:** 2026-08-02
 **Portability:** Tool-, language-, team-size-, and domain-independent
@@ -12,7 +12,7 @@
 
 Spec-Anchored Evolutionary Development (SAED) is a method for turning an authorized need into a verified, observable, and eventually validated software outcome without freezing learning or allowing implementation to rewrite history.
 
-Every meaningful change begins with a bounded packet. The packet states the outcome, scope, non-goals, invariants, acceptance criteria, architecture delta, risks, authority boundary, and evidence plan at the minimum rigor the change requires. One work-package authorization normally covers its reversible local implementation, focused verification, repair, documentation, and ordinary commit steps. Material discoveries change the active contract through visible amendments; routine findings inside that contract do not require a new packet or approval turn. Accepted packets become historical records. Current architecture is updated from verified implementation, not forecast. Technical verification, operational proof, and outcome validation remain separate claims.
+Every meaningful change begins with a bounded packet. The packet states the outcome, scope, non-goals, invariants, acceptance criteria, architecture delta, risks, authority boundary, and evidence plan at the minimum rigor the change requires. Its delivery posture limits the evidence and completion claim appropriate now without weakening consequence-based controls. One work-package authorization normally covers its reversible local implementation, focused verification, repair, documentation, and ordinary commit steps. Bounded parallel lanes may inherit that parent authority; they return evidence to one integrator and do not become separate decision owners. Material discoveries change the active contract through visible amendments; routine findings inside that contract do not require a new packet or approval turn. Accepted packets become historical records. Current architecture is updated from verified implementation, not forecast. Technical verification, operational proof, and outcome validation remain separate claims.
 
 In one sentence:
 
@@ -36,6 +36,8 @@ SAED is a synthesis. Specifications, incremental delivery, architecture decision
 - Assessing and reconciling architecture impact.
 - Preserving material learning during implementation.
 - Mapping acceptance and risks to evidence.
+- Setting an exploration, alpha, beta, or operational delivery posture and its proof ceiling.
+- Preserving packet authority and convergence when work executes in parallel lanes.
 - Separating local verification, release operation, and real-use validation.
 - Closing or continuing the change with an honest state.
 
@@ -69,7 +71,7 @@ A complete SAED implementation requires no named external platform.
 
 ```text
 authorized need
-  → choose change rigor
+  → choose change rigor and delivery posture
   → baseline a bounded packet
   → implement a verifiable slice
   → gather and classify evidence
@@ -83,7 +85,7 @@ The smallest acceptable installation has:
 
 1. One place that owns the active packet.
 2. One accountable decision owner, even when one person holds all roles.
-3. A rigor decision with a reason.
+3. A rigor decision and delivery posture with reasons.
 4. Acceptance criteria and a reversal path.
 5. Evidence appropriate to the routed risk.
 6. A visible record of material changes to intent.
@@ -93,9 +95,9 @@ The smallest acceptable installation has:
 
 Everything else is an implementation choice or domain-specific strengthening.
 
-## Two independent classification axes
+## Three independent classification dimensions
 
-SAED classifies the change and the adopter separately.
+SAED classifies the change, the adopter, and the current delivery claim separately.
 
 ### Axis A: change rigor
 
@@ -117,17 +119,34 @@ Rigor is selected per change from consequence, irreversibility, uncertainty, and
 
 Adoption context is not a maturity score. An independent maintainer can route an `L3` migration. A governed organization can route a spelling fix as `L1`. Context may strengthen review or retention, but it must never lower the rigor required by the change.
 
+### Dimension C: delivery posture
+
+| Value | Intended boundary | Governing question |
+| --- | --- | --- |
+| `exploration` | Disposable learning with no release or compatibility promise | What can be learned safely before committing to a durable solution? |
+| `alpha` | A smallest usable slice in a controlled, reversible boundary | What is the least evidence needed to demonstrate this slice without overstating readiness? |
+| `beta` | Representative use with growing compatibility and operational obligations | What must be demonstrated before broader use or promotion? |
+| `operational` | Supported release with applicable recovery, observation, and outcome obligations | What evidence supports operation and the claims made to real users or operators? |
+
+Delivery posture is a proof-and-readiness boundary, not a safety waiver. An
+`alpha` change involving real credentials, sensitive or live data, money,
+destructive migration, public release, or another consequential boundary still
+routes to the rigor that consequence requires. A posture may defer evidence that
+is genuinely inapplicable to the current claim; it may not relabel missing
+required evidence as complete.
+
 ### Classification record
 
-Every packet records both values:
+Every packet records all three values:
 
 ```yaml
 method: saed
-method_version: "1.3"
+method_version: "1.4"
 profile: saed-standalone
 adoption_context: independent
 change_rigor: L2
-routing_reason: "Introduces persistent state and a new operator workflow."
+delivery_posture: alpha
+routing_reason: "Introduces a controlled, rebuildable workflow with no live data or release claim."
 ```
 
 ## The two-loop operating model
@@ -270,10 +289,13 @@ Any one of these normally routes to `L3`:
 
 - authentication, authorization, tenancy, security, privacy, or public-data exposure;
 - financial, accounting, legal, compliance, retention, or audit truth;
-- schema migration, backfill, destructive data change, or canonical ownership change;
+- migration, backfill, destructive change, or canonical ownership change for
+  existing or preservation-obligated data;
 - consequential payment, identity, market, infrastructure, or external-provider contract;
-- deployment topology, storage, database, worker, or release mechanism;
-- shared architectural decomposition or cross-domain state;
+- shared, persistent, or live deployment topology, storage, database, worker,
+  or release mechanism with dependents, credentials, external cost, or recovery
+  obligations;
+- shared architectural decomposition or cross-domain state with established dependents;
 - irreversible or high-blast-radius operation;
 - performance, reliability, or safety criticality with explicit budgets or objectives.
 
@@ -297,11 +319,55 @@ Exit requires no unresolved critical safety or authority decision, complete risk
 - **Small consequential diff:** remains `L3` when it changes authority, truth, or recovery.
 - **Downgrade:** an apparent `L3` trigger may be downgraded only with written rationale before implementation.
 
+A brand-new disposable component, empty rebuildable schema, synthetic dataset,
+or local preview may remain `L2` when it has no real users, live or sensitive
+data, external authority, compatibility obligation, established dependent,
+irreversible effect, or operational claim. The packet records that boundary and
+the condition that would force rerouting. The same category of change may become
+`L3` after state, users, dependents, or preservation obligations exist.
+
+## Delivery postures and the alpha-light projection
+
+Posture changes packet depth and the claim being pursued; it does not replace
+`L1`, `L2`, or `L3`. `exploration` may use the spike route. `alpha` commonly
+uses a compact `L2` projection for the first meaningful workflow. `beta` and
+`operational` progressively activate the evidence needed for broader use,
+compatibility, release, recovery, and outcome claims.
+
+### Alpha-light L2
+
+Use the alpha-light projection only when the work is controlled, bounded, and
+readily reset or rebuilt. Its packet contains:
+
+- stable packet identity, delivery posture, accountable owner, and proof ceiling;
+- one smallest usable outcome or user hypothesis, scope, and non-goals;
+- the critical invariant, consequence triggers, and external-action boundary;
+- owned paths and any parallel-lane boundaries;
+- two to five observable acceptance checks and the cheapest evidence capable of
+  falsifying them;
+- reset, rebuild, or reversal path; known gaps; and one continuation condition.
+
+It has two routine decision checkpoints:
+
+1. **Package acceptance:** accept the thin outcome, authority boundary, lane
+   ownership, acceptance checks, proof ceiling, and stop conditions.
+2. **Integrated alpha checkpoint:** demonstrate the reconciled usable slice,
+   run focused checks, record known gaps, and decide to continue, promote,
+   reroute, or stop.
+
+Planning, bounded research, implementation, in-scope repair, focused
+verification, documentation, staging, and ordinary local commits occur inside
+those checkpoints without separate owner gates. Full release, recovery,
+operational, outcome, publication, or specialist-assurance evidence may be
+recorded as `not applicable to this posture` with a reason when the relevant
+boundary is not being crossed. A real consequence or expanded claim activates
+the applicable control immediately.
+
 ## Delivery lifecycle
 
 ### 1. Route
 
-Record `L1`, `L2`, or `L3`, the adoption context, and why the selected rigor is adequate.
+Record `L1`, `L2`, or `L3`, the adoption context, the delivery posture, and why the selected rigor and posture are adequate.
 
 ### 2. Frame
 
@@ -526,18 +592,60 @@ One project artifact owns authoritative packet status. Indexes and dashboards de
 
 ## Roles and decision rights
 
-Roles are logical responsibilities. One person may hold every role in an independent project.
+Roles are logical responsibilities. One person may hold every role in an independent project, and one accountable owner may coordinate several bounded workers or agents.
 
 | Role | Responsibility |
 | --- | --- |
 | Outcome owner | Problem, priority, tradeoffs, and validation standard |
 | Spec steward | Packet, traceability, amendments, and closeout |
 | Architecture authority | System impact, invariants, boundaries, and hard-to-reverse decisions |
-| Implementer | Authorized slice and reported discoveries |
+| Implementer or lane worker | Authorized slice or lane and reported discoveries |
 | Evidence reviewer | Whether proof supports the claimed state |
+| Integrator | Dependency order, reconciliation, combined candidate, and integrated evidence |
 | Operator or domain authority | Specialized release, recovery, security, financial, legal, or production decisions |
 
 Planning is not implementation authorization. Implementation is not deployment authorization. Deployment is not publication, spending, contact, destructive cleanup, or expansion authorization.
+
+## Parallel delivery and convergence
+
+Accountability is singular where a decision requires one owner; execution need
+not be sequential. A parent packet may fan out bounded child lanes when doing so
+reduces elapsed time or improves independent inquiry without creating competing
+truth.
+
+Each lane records:
+
+- lane ID and parent packet ID;
+- objective and expected output;
+- pinned input or base revision;
+- dependencies and owned paths or read-only scope;
+- permission as `read-only` or `isolated-write`;
+- lane-local acceptance check and evidence to return;
+- stop, cancellation, and escalation conditions;
+- result, discoveries, residual risk, and continuation in a typed receipt.
+
+Parallel execution follows these rules:
+
+1. Child lanes inherit the parent outcome, invariants, proof ceiling, and
+   authority boundary. They do not each open a full SAED packet.
+2. Read-only lanes may share a working boundary. Concurrent modifying lanes use
+   isolated workspaces and non-overlapping mutable paths unless one declared
+   integrator owns the shared edit.
+3. A shared invariant, interface, architecture assumption, risk class, or
+   authority boundary that changes makes affected lane results stale and returns
+   the decision to the parent packet.
+4. Lane completion is evidence, not merge, deployment, publication, spending,
+   contact, or risk-acceptance authority.
+5. One named integrator reduces the lane receipts, resolves conflicts at the
+   canonical owner, and produces one coherent candidate.
+6. Verification evaluates the integrated candidate and its highest-risk claims;
+   successful isolated lanes do not prove combined behavior.
+7. Closeout records the integrated result, discarded or stale lane output, and
+   remaining validation. Prompts, hidden reasoning, credentials, and raw private
+   context are not required receipts.
+
+Tools may implement lanes as tasks, agents, branches, worktrees, queues, or
+human assignments. SAED owns the semantics above, not the scheduling machinery.
 
 ## Artifact ownership
 
@@ -585,12 +693,14 @@ Every adopting project pins:
 
 - `method_version` and profile ID;
 - adoption context;
+- delivery posture and its proof ceiling;
 - canonical domain truths and non-negotiable invariants;
 - local `L1`, `L2`, and `L3` examples;
 - artifact paths and status owner;
 - fitness functions and evidence ladder;
 - release, recovery, observation, and validation expectations;
-- decision rights and external-action gates.
+- decision rights and external-action gates;
+- the parallel-lane and integration policy when concurrent delivery is used.
 
 The public base profile is `saed-standalone`. A local profile may strengthen the method. It must not conceal an `L3` trigger, weaken the proof ceiling, redefine evidence into confidence, or replace amendments with retrospective rewriting.
 
@@ -623,6 +733,7 @@ The portable interface model is defined in `docs/INTEGRATION_INTERFACES.md`. No 
 - Time-box spikes and retain only decision-relevant output.
 - Do not backfill history to create an appearance of compliance.
 - Split a packet when sections have different owners or lifecycles, not because a template is long.
+- Let bounded lanes inherit one parent packet; do not create a full packet or owner gate per agent task.
 - No artifact may conceal missing authorization, evidence, or critical risk.
 - One authorized work package should reach working behavior before spawning
   successor governance artifacts, unless an actual safety or authority blocker
@@ -678,6 +789,15 @@ until its decision boundary, repair in-scope findings without new authority,
 and reserve separate gates for material contract changes or consequential
 external actions.
 
+### Agent fan-out without convergence
+
+Several workers complete plausible local tasks from stale or conflicting
+assumptions, and their receipts are treated as a finished product.
+
+**Control:** pin lane inputs, assign non-overlapping ownership, invalidate stale
+results when shared assumptions change, reduce through one integrator, and
+verify the combined candidate.
+
 ### Architecture by feature
 
 Each change is locally sensible while the whole system duplicates state, concepts, or controls.
@@ -704,6 +824,7 @@ Changes to SAED follow SAED:
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 1.4 candidate | 2026-08-25 | Added delivery posture, an alpha-light L2 projection, consequence-qualified greenfield routing, and a tool-neutral parallel-lane and convergence contract. |
 | 1.3 | 2026-08-07 | Made work-package authority cover normal reversible local delivery, defined amendment materiality and candidate mutability, placed fresh review at coherent risk-based decision boundaries, and added controls against gate multiplication. |
 | 1.2 | 2026-08-02 | Made standalone adoption the canonical public boundary; separated change rigor from independent/team/governed adoption context; defined the minimum standalone loop and generic optional interfaces. |
 | 1.1 | 2026-08-02 | Added the project-entry boundary, release observation, status transitions, versioned adoption profiles, and public-example sanitation. |

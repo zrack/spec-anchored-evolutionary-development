@@ -4,7 +4,7 @@
     "source_version": "1.3.0",
     "tag": "v1.3.0"
   },
-  "status": "released",
+  "status": "unreleased",
   "files": [
     ".editorconfig",
     ".gitattributes",
@@ -38,6 +38,7 @@
     "docs/decisions/0002-independent-adoption-axes.md",
     "docs/decisions/0003-separate-tagged-and-mainline-inventories.md",
     "docs/decisions/0004-proportional-work-package-verification.md",
+    "docs/decisions/0005-alpha-light-parallel-delivery.md",
     "docs/evidence/AI_PROVENANCE.md",
     "docs/evidence/CLAIM_LEDGER.md",
     "docs/evidence/PUBLICATION_CHECKLIST.md",
@@ -51,6 +52,7 @@
     "release/publication-manifest.json",
     "scripts/run_checks.py",
     "scripts/validate_methodology.py",
+    "templates/alpha-light-feature-brief.md",
     "templates/amendment.md",
     "templates/closeout.md",
     "templates/level-1-change-note.md",

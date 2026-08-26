@@ -10,7 +10,11 @@
 ## Operating contract
 
 - Treat this repository as the portable, standalone SAED authority. Project-specific adapters belong in adopting repositories.
-- Keep the two classification axes independent: change rigor is `L1`, `L2`, or `L3`; adoption context is `independent`, `team`, or `governed`.
+- Keep all three dimensions independent: change rigor is `L1`, `L2`, or `L3`; adoption context is `independent`, `team`, or `governed`; delivery posture is `exploration`, `alpha`, `beta`, or `operational`.
+- Keep alpha ceremony light without weakening consequence routing or external-action authority.
+- Let bounded parallel lanes inherit one parent packet. Require pinned inputs,
+  explicit dependencies and owned paths, typed receipts, one integrator, and
+  verification of the combined candidate.
 - Preserve one accountable owner, stable packet identity, bounded scope, acceptance evidence, and a continuation point for nontrivial work.
 - Make material changes to an active packet through a visible amendment. Accepted packets are historical records.
 - Separate specification review, implementation verification, operational proof, and outcome validation.

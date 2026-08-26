@@ -15,14 +15,17 @@ class MethodologyContractTests(unittest.TestCase):
     def test_distribution_contract_has_no_errors(self) -> None:
         self.assertEqual([], validator.validate(ROOT))
 
-    def test_change_rigor_and_adoption_context_are_independent(self) -> None:
+    def test_rigor_context_and_delivery_posture_are_independent(self) -> None:
         method = (ROOT / "DEVELOPMENT_METHODOLOGY.md").read_text(encoding="utf-8")
-        self.assertIn("## Two independent classification axes", method)
+        self.assertIn("## Three independent classification dimensions", method)
         self.assertIn("Adoption context is not a maturity score", method)
         for rigor in ("`L1`", "`L2`", "`L3`"):
             self.assertIn(rigor, method)
         for context in ("`independent`", "`team`", "`governed`"):
             self.assertIn(context, method)
+        for posture in ("`exploration`", "`alpha`", "`beta`", "`operational`"):
+            self.assertIn(posture, method)
+        self.assertIn("Delivery posture is a proof-and-readiness boundary, not a safety waiver", method)
 
     def test_mainline_method_defines_proportional_work_package_authority(self) -> None:
         method = (ROOT / "DEVELOPMENT_METHODOLOGY.md").read_text(encoding="utf-8")
@@ -31,6 +34,36 @@ class MethodologyContractTests(unittest.TestCase):
         self.assertIn("Review boundary and evidence identity", method)
         self.assertIn("Gate multiplication", method)
         self.assertIn("ordinary local commit", method)
+        self.assertIn("## Delivery postures and the alpha-light projection", method)
+        self.assertIn("## Parallel delivery and convergence", method)
+
+    def test_alpha_light_is_an_l2_projection_with_consequence_overrides(self) -> None:
+        method = (ROOT / "DEVELOPMENT_METHODOLOGY.md").read_text(encoding="utf-8")
+        template = (ROOT / "templates/alpha-light-feature-brief.md").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("### Alpha-light L2", method)
+        self.assertIn("Package acceptance", method)
+        self.assertIn("Integrated alpha checkpoint", method)
+        self.assertIn("It is not an `L0`", template)
+        self.assertIn("does not override an `L3` consequence trigger", template)
+        self.assertIn("sensitive or live data", method.lower())
+
+    def test_parallel_lanes_converge_under_one_parent_authority(self) -> None:
+        method = (ROOT / "DEVELOPMENT_METHODOLOGY.md").read_text(encoding="utf-8")
+        interfaces = (ROOT / "docs/INTEGRATION_INTERFACES.md").read_text(
+            encoding="utf-8"
+        )
+        for phrase in (
+            "pinned input or base revision",
+            "non-overlapping mutable paths",
+            "One named integrator",
+            "integrated candidate",
+            "Lane completion is evidence",
+        ):
+            self.assertIn(phrase, method)
+        self.assertIn('"schema": "saed.execution-result/2"', interfaces)
+        self.assertIn('"permission": "isolated-write"', interfaces)
 
     def test_portable_profile_does_not_require_integrations(self) -> None:
         profile = (ROOT / "profiles/saed-standalone.yaml").read_text(encoding="utf-8")
@@ -43,7 +76,7 @@ class MethodologyContractTests(unittest.TestCase):
             (ROOT / "release/mainline-allowlist.json").read_text(encoding="utf-8")
         )
         self.assertEqual(validator.distribution_files(ROOT), allowlist["files"])
-        self.assertEqual("released", allowlist["status"])
+        self.assertEqual("unreleased", allowlist["status"])
 
     def test_publication_manifest_matches_the_tagged_tree_when_available(self) -> None:
         manifest = json.loads(
@@ -114,6 +147,20 @@ class MethodologyContractTests(unittest.TestCase):
         self.assertEqual("v1.3.0", manifest["release"]["tag"])
         self.assertEqual("released", manifest["release"]["status"])
         self.assertEqual("saed-standalone", manifest["release"]["profile_id"])
+
+    def test_historical_release_and_mainline_candidate_are_distinct(self) -> None:
+        manifest = json.loads(
+            (ROOT / "release/publication-manifest.json").read_text(encoding="utf-8")
+        )
+        allowlist = json.loads(
+            (ROOT / "release/mainline-allowlist.json").read_text(encoding="utf-8")
+        )
+        method = (ROOT / "DEVELOPMENT_METHODOLOGY.md").read_text(encoding="utf-8")
+        self.assertEqual("1.3", manifest["release"]["method_version"])
+        self.assertEqual("v1.3.0", allowlist["base_release"]["tag"])
+        self.assertEqual("unreleased", allowlist["status"])
+        self.assertIn("**Version:** 1.4", method)
+        self.assertIn("**Status:** Unreleased working candidate", method)
 
     def test_release_source_is_closed_not_a_candidate(self) -> None:
         status = (ROOT / "docs/STATUS.md").read_text(encoding="utf-8")

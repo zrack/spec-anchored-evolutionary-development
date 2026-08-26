@@ -12,6 +12,10 @@ The roadmap contains future work only. Dates are not commitments.
 
 ## Adoption evidence
 
+- Pilot the alpha-light `L2` projection in one application and one unlike work type.
+- Pilot at least one parent packet with two or more bounded lanes and integrated verification.
+- Compare time to first usable slice, owner turns, artifact volume, false
+  blockers, lane conflicts, integration rework, and reconstruction burden.
 - Run complete `L2` pilots in at least two unlike project types.
 - Run an `L3` pilot with migration and demonstrated recovery.
 - Compare SAED against an adopting project's prior workflow using packet cost, contradictions found, unsupported claims caught, and resolution time.
@@ -20,6 +24,7 @@ The roadmap contains future work only. Dates are not commitments.
 
 ## Portability and tooling
 
+- Validate the `saed.execution-result/2` lane receipt with one external execution adapter.
 - Validate a spec-tool integration without duplicate status or editable intent.
 - Validate a repository-native, no-AI adoption.
 - Explore an optional scaffolding command only after the standalone file-based path is stable.

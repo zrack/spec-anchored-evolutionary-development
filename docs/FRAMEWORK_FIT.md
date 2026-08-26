@@ -34,7 +34,7 @@ SDLC labels vary, but the handoffs are stable.
 | Initiation / planning | Project identity, capacity, schedule, governance, delivery approach | Establishes entry boundary and adoption profile | SAED does not staff, budget, procure, or schedule programs |
 | Requirements / analysis | Stakeholder needs, domain rules, quality attributes | Packet frames outcome, scenarios, invariants, requirements, and acceptance | Specialist elicitation and domain validation remain required |
 | Architecture / design | Principles, current and target states, boundaries, decisions | Architecture-impact protocol and architecture loop | SAED does not provide a complete architecture-description language or enterprise repository |
-| Construction | Code, configuration, reviews, test design | Authorized slices and implementation references | SAED is not an IDE, coding standard, or test technique |
+| Construction | Code, configuration, reviews, test design | Authorized slices, bounded parallel lanes, integration, and implementation references | SAED is not an IDE, scheduler, coding standard, or test technique |
 | Verification / assurance | Evidence that requirements and controls are satisfied | Traceability plus evidence classes and proof ceiling | Security, safety, accessibility, performance, and compliance need specialist standards |
 | Release / transition | Build provenance, change approval, deployment, migration, recovery | Exact-release identity, rollout, recovery, and observation evidence | SAED is not CI/CD, service management, or deployment automation |
 | Operations / maintenance | Reliability, support, incidents, cost, change feedback | Operational proof and new-change triggers | SAED is not observability, incident command, SRE, or support management |
@@ -47,8 +47,9 @@ A small independent project can implement the same connections without phase gat
 ```text
 one-page project authorization
   → adoption profile
-  → L1/L2/L3 packet
-  → source control and focused tests
+  → delivery posture plus L1/L2/L3 packet
+  → sequential slice or bounded parallel lanes
+  → integrated source control and focused tests
   → release note plus runtime observation
   → outcome review and next decision
 ```

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
   <title id="title">Spec-Anchored Evolutionary Development operating map</title>
-  <desc id="desc">An authorized need moves through risk routing, a bounded packet, verifiable slices, convergence, proof, and a continuation decision. Discovery and project authorization remain upstream, while engineering tools and specialist practices remain companion systems. SAED controls the seam through packet authority, visible amendments, architecture feedback, and an evidence proof ceiling.</desc>
+  <desc id="desc">An authorized need moves through consequence and delivery-posture routing, a bounded parent packet, parallel or sequential lanes, integration, proof, and a continuation decision. Discovery and project authorization remain upstream, while engineering tools and specialist practices remain companion systems. SAED controls the seam through packet authority, visible amendments, architecture feedback, lane convergence, and an evidence proof ceiling.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#F7FAFC"/>
@@ -36,7 +36,7 @@
   <rect x="0" y="160" width="1440" height="24" fill="url(#titleBand)"/>
   <text x="70" y="54" class="font eyebrow" fill="#A9DDD7">SAED · PUBLIC METHOD</text>
   <text x="70" y="108" class="font title" fill="#FFFFFF">From authorized intent to evidence-backed continuation</text>
-  <text x="70" y="148" class="font subtitle" fill="#D8E7EA">A risk-proportional control seam across specification, implementation, release, and outcome learning</text>
+  <text x="70" y="148" class="font subtitle" fill="#D8E7EA">Risk-proportional posture, parallel delivery, integrated proof, and outcome learning</text>
 
   <text x="70" y="224" class="font eyebrow" fill="#476579">THE MINIMUM LOOP</text>
 
@@ -70,7 +70,7 @@
     <text x="260" y="281" class="step-number" fill="#31726F">02</text>
     <text x="260" y="318" class="step-title" fill="#245F64">Route</text>
     <text x="260" y="352" class="step-copy" fill="#3D686B">
-      <tspan x="260" dy="0">Choose rigor</tspan>
+      <tspan x="260" dy="0">Rigor + posture</tspan>
       <tspan x="260" dy="23">L1 · L2 · L3</tspan>
     </text>
 
@@ -82,16 +82,16 @@
     </text>
 
     <text x="630" y="281" class="step-number" fill="#668196">04</text>
-    <text x="630" y="318" class="step-title" fill="#17324D">Build</text>
+    <text x="630" y="318" class="step-title" fill="#17324D">Fan out</text>
     <text x="630" y="352" class="step-copy" fill="#496576">
-      <tspan x="630" dy="0">Verifiable</tspan>
-      <tspan x="630" dy="23">slices</tspan>
+      <tspan x="630" dy="0">Bounded lanes</tspan>
+      <tspan x="630" dy="23">or one slice</tspan>
     </text>
 
     <text x="815" y="281" class="step-number" fill="#668196">05</text>
-    <text x="815" y="318" class="step-title" fill="#17324D">Converge</text>
+    <text x="815" y="318" class="step-title" fill="#17324D">Integrate</text>
     <text x="815" y="352" class="step-copy" fill="#496576">
-      <tspan x="815" dy="0">Intent, code,</tspan>
+      <tspan x="815" dy="0">Receipts, code,</tspan>
       <tspan x="815" dy="23">tests, docs</tspan>
     </text>
 
@@ -136,9 +136,9 @@
     <text x="475" y="608" class="band-label" fill="#A9DDD7">SAED CONTROLS THE SEAM</text>
     <text x="475" y="650" class="band-title" fill="#FFFFFF">What may change—and what can be claimed?</text>
     <text x="475" y="693" class="band-copy" fill="#D8E7EA">
-      <tspan x="475" dy="0">Declared packet authority · visible material amendments</tspan>
-      <tspan x="475" dy="29">Architecture constraints in · verified deltas back</tspan>
-      <tspan x="475" dy="29">Evidence classes · proof ceiling · truthful closeout</tspan>
+      <tspan x="475" dy="0">Rigor + delivery posture · one parent authority</tspan>
+      <tspan x="475" dy="29">Bounded lanes · one integrator · visible amendments</tspan>
+      <tspan x="475" dy="29">Integrated evidence · proof ceiling · truthful closeout</tspan>
     </text>
 
     <text x="1085" y="622" class="band-label" fill="#668196">COMPANIONS OWN</text>
@@ -154,5 +154,5 @@
   <line x1="1004" y1="684" x2="1051" y2="684" stroke="#5D788A" stroke-width="3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
 
   <rect x="55" y="828" width="1330" height="45" rx="22" fill="#DCEBE9"/>
-  <text x="720" y="857" text-anchor="middle" class="font footer" fill="#245F64">One coherent work package for reversible delivery · separate authority only when consequence changes.</text>
+  <text x="720" y="857" text-anchor="middle" class="font footer" fill="#245F64">Alpha stays light · parallel lanes inherit one packet · consequence still controls authority.</text>
 </svg>
