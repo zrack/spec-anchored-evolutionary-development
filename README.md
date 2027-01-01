@@ -16,6 +16,8 @@ SAED is intentionally narrower than a full SDLC or enterprise architecture metho
 
 For a first change, use the [10-minute quickstart](docs/QUICKSTART.md). For exact rules and required semantics, use the [normative methodology](DEVELOPMENT_METHODOLOGY.md).
 
+For an optional [worked release decision](https://github.com/zrack/zrack/blob/main/playbooks/release.md), compare the tested revision with the candidate. The example illustrates a hold. The method and its requirements live here.
+
 ## Why SAED—and when not to add it
 
 SAED exists for a practical gap. Spec-driven tools are often strongest from specification through implementation. Delivery and architecture frameworks cover a much wider lifecycle. Between them, a project can still lack one consistent rule for routing a change, preserving revised intent, returning verified lessons to architecture, and separating “the code passed” from “the release worked” and “the outcome improved.” SAED makes that rule set explicit. It does not claim the gap exists in every project.
